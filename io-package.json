@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "cleandash",
-    "version": "0.4.0",
+    "version": "0.4.1",
     "news": {
+      "0.4.1": {
+        "en": "Fireplace tile: analysis popup with the history over several periods. Notice when a room's air is too dry (setting humidityMin).",
+        "de": "Kamin-Kachel: Auswertung mit Verlauf über mehrere Zeiträume. Hinweis, wenn die Luft in einem Raum zu trocken ist (Einstellung humidityMin).",
+        "ru": "Плитка камина: анализ с историей за несколько периодов. Уведомление, если воздух в комнате слишком сухой.",
+        "pt": "Bloco da lareira: análise com histórico de vários períodos. Aviso quando o ar de um cômodo está seco demais.",
+        "nl": "Haardtegel: analyse met verloop over meerdere periodes. Melding als de lucht in een kamer te droog is.",
+        "fr": "Tuile cheminée : analyse avec historique sur plusieurs périodes. Avis lorsque l'air d'une pièce est trop sec.",
+        "it": "Riquadro camino: analisi con lo storico su più periodi. Avviso quando l'aria di una stanza è troppo secca.",
+        "es": "Mosaico de la chimenea: análisis con historial de varios periodos. Aviso cuando el aire de una habitación está demasiado seco.",
+        "pl": "Kafelek kominka: analiza z historią z kilku okresów. Powiadomienie, gdy powietrze w pokoju jest zbyt suche.",
+        "uk": "Плитка каміна: аналіз з історією за кілька періодів. Сповіщення, якщо повітря в кімнаті надто сухе.",
+        "zh-cn": "壁炉磁贴：包含多个时间段历史的分析。房间空气过于干燥时发出提示。"
+      },
       "0.4.0": {
         "en": "All tiles of the kitchen dashboard: tasks, robot mower with map, Bring! with catalogue, 3D printer, fuel prices, dehumidifier, robot vacuum, call button, Fundus, dishwasher, documents, internet speed, settings panel; tiles can be arranged and hidden per device",
         "de": "Alle Kacheln des Küchen-Dashboards: Aufgaben, Mähroboter mit Karte, Bring! mit Katalog, 3D-Drucker, Spritpreise, Luftentfeuchter, Saugroboter, Ruf-Knopf, Fundus, Spülmaschine, Dokumente, Internet, Einstellungsfeld; Kacheln je Gerät anordnen und ausblenden",
@@ -181,14 +194,22 @@
     {
       "_id": "notices",
       "type": "channel",
-      "common": { "name": { "en": "Notices", "de": "Meldungen" } },
+      "common": {
+        "name": {
+          "en": "Notices",
+          "de": "Meldungen"
+        }
+      },
       "native": {}
     },
     {
       "_id": "notices.done",
       "type": "state",
       "common": {
-        "name": { "en": "Notices marked as done (shared by all dashboards)", "de": "Als erledigt markierte Meldungen (für alle Dashboards)" },
+        "name": {
+          "en": "Notices marked as done (shared by all dashboards)",
+          "de": "Als erledigt markierte Meldungen (für alle Dashboards)"
+        },
         "type": "string",
         "role": "json",
         "read": true,

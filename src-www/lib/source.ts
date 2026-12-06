@@ -65,9 +65,23 @@ export class IoBrokerSource implements Source {
   async watch(ids: string[], onValue: (id: string, value: unknown) => void): Promise<void> {
     if (!ids.length) return;
     await this.ready;
-    const states = await this.conn.getStates(ids);
-    for (const id of ids) onValue(id, states?.[id]?.val ?? null);
+    const readAll = async () => {
+      const states = await this.conn.getStates(ids);
+      for (const id of ids) onValue(id, states?.[id]?.val ?? null);
+    };
+    await readAll();
     await this.conn.subscribeState(ids, (id: string, state: ioBroker.State | null | undefined) => onValue(id, state?.val ?? null));
+    // After a lost connection the socket client subscribes again, but neither it nor the web adapter sends the current
+    // values: whatever changed in between stayed wrong until its next change (a lamp switched during a restart of the
+    // web adapter kept showing "off"). So read everything once more when the connection is back.
+    let lost = false;
+    this.conn.registerConnectionHandler((c: boolean) => {
+      if (!c) lost = true;
+      else if (lost) {
+        lost = false;
+        readAll().catch(() => { lost = true; /* try again with the next connection */ });
+      }
+    });
   }
 
   async write(id: string, value: string | number | boolean): Promise<void> {

@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "cleandash",
-    "version": "0.4.1",
+    "version": "0.4.2",
     "news": {
+      "0.4.2": {
+        "en": "After a lost connection (Wi-Fi gone, web adapter restarted) the dashboard reads all values again; before, whatever changed in between stayed wrong until its next change.",
+        "de": "Nach einer unterbrochenen Verbindung (WLAN weg, Web-Adapter neu gestartet) liest das Dashboard alle Werte neu; vorher blieb falsch, was sich in der Pause geändert hatte, bis zur nächsten Änderung.",
+        "ru": "После потери соединения (нет Wi-Fi, перезапуск веб-адаптера) панель заново считывает все значения; раньше изменения за это время оставались неверными до следующего изменения.",
+        "pt": "Após uma perda de conexão (Wi-Fi caiu, adaptador web reiniciado), o painel lê todos os valores novamente; antes, o que mudou nesse intervalo ficava errado até a próxima alteração.",
+        "nl": "Na een verbroken verbinding (wifi weg, webadapter herstart) leest het dashboard alle waarden opnieuw; eerder bleef wat in de tussentijd veranderde fout tot de volgende wijziging.",
+        "fr": "Après une perte de connexion (Wi-Fi coupé, adaptateur web redémarré), le tableau de bord relit toutes les valeurs ; auparavant, ce qui avait changé entre-temps restait faux jusqu'au changement suivant.",
+        "it": "Dopo una perdita di connessione (Wi-Fi assente, adattatore web riavviato) la dashboard rilegge tutti i valori; prima ciò che era cambiato nel frattempo restava errato fino alla modifica successiva.",
+        "es": "Tras una pérdida de conexión (Wi-Fi caído, adaptador web reiniciado), el panel vuelve a leer todos los valores; antes, lo que cambiaba entretanto seguía mal hasta el siguiente cambio.",
+        "pl": "Po utracie połączenia (brak Wi-Fi, restart adaptera web) panel ponownie odczytuje wszystkie wartości; wcześniej to, co zmieniło się w międzyczasie, pozostawało błędne do następnej zmiany.",
+        "uk": "Після втрати з'єднання (немає Wi-Fi, перезапуск веб-адаптера) панель знову зчитує всі значення; раніше зміни за цей час залишалися хибними до наступної зміни.",
+        "zh-cn": "连接中断后（Wi-Fi 断开、web 适配器重启），仪表板会重新读取所有数值；以前在此期间发生的变化会一直显示错误，直到下一次变化。"
+      },
       "0.4.1": {
         "en": "Fireplace tile: analysis popup with the history over several periods. Notice when a room's air is too dry (setting humidityMin).",
         "de": "Kamin-Kachel: Auswertung mit Verlauf über mehrere Zeiträume. Hinweis, wenn die Luft in einem Raum zu trocken ist (Einstellung humidityMin).",

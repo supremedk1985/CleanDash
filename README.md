@@ -157,8 +157,14 @@ energy arrive live over the socket; the other tiles ask every 5 seconds (or 90 s
 	### **WORK IN PROGRESS**
 -->
 
-### **WORK IN PROGRESS**
-- Fireplace tile: pixel campfire, flue temperature and “add wood”, only while the fire burns
+### 0.4.2 (2026-12-06)
+- After a lost connection (Wi-Fi gone, web adapter restarted) all values are read again. Before, a value that changed
+  in between stayed wrong until its next change, e.g. a lamp switched on during a restart kept showing “off”.
+
+### 0.4.1 (2026-12-05)
+- Fireplace tile: pixel campfire, flue temperature and “add wood”, only while the fire burns; analysis with the history
+  over several periods
+- Notice when a room's air is too dry (setting humidityMin)
 
 ### 0.4.0 (2026-11-02)
 - All tiles of the author's kitchen dashboard as configurable tiles

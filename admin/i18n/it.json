@@ -96,5 +96,9 @@
   "Fireplace monitor: datapoint folder (optional)": "Monitor del camino: cartella dei punti dati (opzionale)",
   "Folder with temperatur, zustand, kraft, … (see README). The tile shows only while the fire burns": "Cartella con temperatur, zustand, kraft, … (vedi README). Il riquadro appare solo mentre il fuoco arde",
   "Warn below this humidity (%)": "Avvisa sotto questa umidità (%)",
-  "A notice names every room that is drier; it goes away 3 % above. 0 = no warning": "Un avviso nomina ogni stanza più secca; scompare 3 % sopra. 0 = nessun avviso"
+  "A notice names every room that is drier; it goes away 3 % above. 0 = no warning": "Un avviso nomina ogni stanza più secca; scompare 3 % sopra. 0 = nessun avviso",
+  "Vehicles: JSON file of a script of your own": "Veicoli: file JSON di un proprio script",
+  "Says where the vehicles are, in words (format: see README), e.g. http://192.168.1.10/vehicles.json": "Indica a parole dove si trovano i veicoli (formato: vedi README), ad es. http://192.168.1.10/vehicles.json",
+  "Kitchen timers (alexa2 adapter): pick every Echo device whose timers the dashboard should show. The tile appears only while a timer runs.": "Timer da cucina (adattatore alexa2): scegli ogni dispositivo Echo di cui la dashboard deve mostrare i timer. Il riquadro appare solo mentre un timer è in corso.",
+  "Echo device": "Dispositivo Echo"
 }

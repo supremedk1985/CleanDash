@@ -5,6 +5,18 @@ import type { RawConfig } from "./config";
 
 const d = (s: string) => `0_userdata.0.demo.${s}`;
 
+/** A data: address instead of a file, so the demo needs no server (the format is the one in the README). */
+function demoVehicles(german: boolean): string {
+  const ago = (ms: number) => new Date(Date.now() - ms).toISOString();
+  return "data:application/json," + encodeURIComponent(JSON.stringify({
+    stand: ago(0),
+    fahrzeuge: [
+      { name: german ? "Auto" : "Car", art: "auto", wann: ago(40_000), faehrt: true, kmh: 62, zuhause: false, ort: german ? "Seedorf" : "Lakeside", ortKm: 3.4, km: 12 },
+      { name: german ? "Wohnmobil" : "Camper", art: "wohnmobil", wann: ago(26 * 3_600_000), faehrt: false, seit: ago(26 * 3_600_000), zuhause: true },
+    ],
+  }));
+}
+
 export const DEMO_CONFIG: RawConfig = {
   title: "",
   weatherInstance: "openweathermap.0",
@@ -15,6 +27,8 @@ export const DEMO_CONFIG: RawConfig = {
   trashInstance: "trashschedule.0",
   dishwasherDevice: "homeconnect.0.DEMO",
   stovePrefix: d("stove"),
+  timerDevices: [{ name: "Kitchen", device: "alexa2.0.Echo-Devices.DEMO" }],
+  vehiclesUrl: demoVehicles(false),
   energySolar: d("e.solar"),
   energyConsumption: d("e.home"),
   energyGridImport: d("e.gridIn"),
@@ -124,6 +138,9 @@ export const DEMO_VALUES: Record<string, unknown> = {
   [d("stove.kraft")]: Math.max(0, Math.min(1, (demoKaminTemp(Date.now()) - DEMO_STOVE.aus) / (DEMO_STOVE.peak - DEMO_STOVE.aus))),
   [d("stove.hoechst")]: DEMO_STOVE.peak, [d("stove.schwelle")]: DEMO_STOVE.schwelle, [d("stove.modul")]: 19,
   [d("stove.erreichbar")]: true, [d("stove.meldung")]: "",
+  // one kitchen timer with a good seven minutes left when the page opens
+  "alexa2.0.Echo-Devices.DEMO.Timer.activeTimerList": JSON.stringify([{ id: "demo", label: "Pasta", triggerTime: Date.now() + 7.5 * 60_000, durationMillis: 11 * 60_000 }]),
+  "alexa2.0.Echo-Devices.DEMO.Timer.triggered": false,
 };
 
 /**
@@ -201,5 +218,7 @@ export function demoConfig(lang: string): RawConfig {
     lights: DEMO_CONFIG.lights!.map((l) => ({ ...l, name: de(l.name)!, room: de(l.room) })),
     shutters: DEMO_CONFIG.shutters!.map((x) => ({ ...x, room: de(x.room)!, name: de(x.name) })),
     shoppingLists: DEMO_CONFIG.shoppingLists!.map((l) => ({ ...l, name: de(l.name) })),
+    timerDevices: DEMO_CONFIG.timerDevices!.map((x) => ({ ...x, name: de(x.name) })),
+    vehiclesUrl: demoVehicles(true),
   };
 }

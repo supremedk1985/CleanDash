@@ -33,6 +33,18 @@ describe("arrange", () => {
     expect(arrange(mit, { cols: [[], [], []], hidden: ["stove"] }, { top: "stove" }).cols[2]).toEqual(["fuel", PINNED]);
   });
 
+  it("puts several `top` tiles first in the order given and leaves out the ones not shown", () => {
+    const mit = [...defs.slice(0, 6), { id: "stove", col: 2 }, { id: "timers", col: 2 }, defs[6]];
+    expect(arrange(mit, null, { top: ["timers", "stove"] }).cols[2]).toEqual(["timers", "stove", "fuel", PINNED]);
+    // saved elsewhere: both are taken out of their places
+    const saved = { cols: [["timers"], ["stove", "trash"], ["fuel"]], hidden: [] };
+    expect(arrange(mit, saved, { top: ["timers", "stove"] }).cols).toEqual([["energy", "weather"], ["trash", "mower", "printer"], ["timers", "stove", "fuel", PINNED]]);
+    // a hidden one stays hidden, one that is not set up is ignored, an empty list changes nothing
+    expect(arrange(mit, { cols: [[], [], []], hidden: ["stove"] }, { top: ["timers", "stove"] }).cols[2]).toEqual(["timers", "fuel", PINNED]);
+    expect(arrange(defs, null, { top: ["timers", "stove"] }).cols[2]).toEqual(["fuel", PINNED]);
+    expect(arrange(mit, null, { top: [] }).cols[2]).toEqual(["fuel", "stove", "timers", PINNED]);
+  });
+
   it("hides hidden tiles except while moving, and never hides settings", () => {
     const saved = { cols: [[], [], []], hidden: ["fuel", PINNED] };
     expect(arrange(defs, saved).cols[2]).toEqual([PINNED]);

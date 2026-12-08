@@ -96,5 +96,9 @@
   "Fireplace monitor: datapoint folder (optional)": "Fireplace monitor: datapoint folder (optional)",
   "Folder with temperatur, zustand, kraft, … (see README). The tile shows only while the fire burns": "Folder with temperatur, zustand, kraft, … (see README). The tile shows only while the fire burns",
   "Warn below this humidity (%)": "Warn below this humidity (%)",
-  "A notice names every room that is drier; it goes away 3 % above. 0 = no warning": "A notice names every room that is drier; it goes away 3 % above. 0 = no warning"
+  "A notice names every room that is drier; it goes away 3 % above. 0 = no warning": "A notice names every room that is drier; it goes away 3 % above. 0 = no warning",
+  "Vehicles: JSON file of a script of your own": "Vehicles: JSON file of a script of your own",
+  "Says where the vehicles are, in words (format: see README), e.g. http://192.168.1.10/vehicles.json": "Says where the vehicles are, in words (format: see README), e.g. http://192.168.1.10/vehicles.json",
+  "Kitchen timers (alexa2 adapter): pick every Echo device whose timers the dashboard should show. The tile appears only while a timer runs.": "Kitchen timers (alexa2 adapter): pick every Echo device whose timers the dashboard should show. The tile appears only while a timer runs.",
+  "Echo device": "Echo device"
 }

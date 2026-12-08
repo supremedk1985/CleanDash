@@ -96,5 +96,9 @@
   "Fireplace monitor: datapoint folder (optional)": "壁炉监控：数据点文件夹（可选）",
   "Folder with temperatur, zustand, kraft, … (see README). The tile shows only while the fire burns": "包含 temperatur、zustand、kraft 等的文件夹（见 README）。仅在炉火燃烧时显示该磁贴",
   "Warn below this humidity (%)": "湿度低于此值时提醒 (%)",
-  "A notice names every room that is drier; it goes away 3 % above. 0 = no warning": "提示会列出每个更干燥的房间；高出 3% 后消失。0 = 不提醒"
+  "A notice names every room that is drier; it goes away 3 % above. 0 = no warning": "提示会列出每个更干燥的房间；高出 3% 后消失。0 = 不提醒",
+  "Vehicles: JSON file of a script of your own": "车辆：自编脚本生成的 JSON 文件",
+  "Says where the vehicles are, in words (format: see README), e.g. http://192.168.1.10/vehicles.json": "用文字说明车辆的位置（格式见 README），例如 http://192.168.1.10/vehicles.json",
+  "Kitchen timers (alexa2 adapter): pick every Echo device whose timers the dashboard should show. The tile appears only while a timer runs.": "厨房计时器（alexa2 适配器）：选择需要在仪表板上显示计时器的每台 Echo 设备。只有在计时器运行时才显示此磁贴。",
+  "Echo device": "Echo 设备"
 }

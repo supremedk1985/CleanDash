@@ -31,6 +31,8 @@ devices, instances and addresses all come from the settings.
 | **3D printer** | octoprint adapter | Progress, time left, temperatures, optional webcam picture |
 | **Fuel prices** | tankerkoenig adapter | Your stations, cheapest first |
 | **Dehumidifier** | sonoff adapter (Tasmota plug) | On/off, power, energy today; the 24-hour and 7-day history needs the history adapter logging `POWER` and `ENERGY_Power` |
+| **Kitchen timers** | alexa2 adapter | Every running timer of the Echo devices you pick, with a countdown large enough to read from across the room, its name and the time it ends — the tile appears only while a timer runs. Display only: timers are set and stopped by voice |
+| **Vehicles** | JSON file | Where your vehicles are, in words: at home, in or near a place, driving or parked and since when ([format](#data-formats)) |
 | **Call button** | any boolean datapoint | One big button that sets it to `true` (for example a doorbell for the kids' rooms) |
 | **Documents in the inbox** | any number datapoint | The count, for example from a Paperless script |
 | **Internet speed** | JSON file | Download, upload, ping from a measuring script of your own, rated against your own average ([format](#data-formats)) |
@@ -106,6 +108,9 @@ date:
 | `akku` | battery in percent |
 | `lebenszeichen` | time of the robot's last answer in ms (`Date.now()`); older than 15 minutes and CleanDash stays quiet |
 
+While `hinweis` is `"bereit"`, a notice asks to start the self-cleaning. Set the robot's name for the notice in the
+settings.
+
 **Fireplace:** a folder (for example `0_userdata.0.fireplace`) filled by a device or script that watches the stove —
 for example a thermocouple in the flue pipe:
 
@@ -118,8 +123,38 @@ for example a thermocouple in the flue pipe:
 | `hoechst`, `schwelle` | peak of this burn and the temperature below which it asks for wood (optional) |
 | `modul` | temperature at the sensor itself (optional) |
 
-While `hinweis` is `"bereit"`, a notice asks to start the self-cleaning. Set the robot's name for the notice in the
-settings.
+**Vehicles:** a JSON file a script of your own writes every few minutes, for example from a Traccar server, somewhere
+the tablet can fetch it. It needs no coordinates: the script decides what “at home” is and which place is nearest, the
+tile only puts it into words. Times as ISO strings:
+
+```json
+{
+  "stand": "2026-12-08T16:07:38+01:00",
+  "fahrzeuge": [
+    { "name": "Car", "art": "auto", "wann": "2026-12-08T16:07:01+01:00", "faehrt": true, "kmh": 62,
+      "zuhause": false, "ort": "Lakeside", "ortKm": 3.4, "km": 12 },
+    { "name": "Camper", "art": "wohnmobil", "wann": "2026-12-04T18:15:40+01:00", "faehrt": false,
+      "seit": "2026-12-04T18:14:50+01:00", "zuhause": true }
+  ]
+}
+```
+
+| Field | Value |
+|---|---|
+| `stand` | when the file was written; older than 15 minutes and the tile says that its data is old |
+| `name` | required; everything else is optional |
+| `art` | `auto`, `wohnmobil`, `rad`, `motorrad` or `anhaenger` (also `car`, `camper`, `bike`, `motorbike`, `trailer`) — picks the icon |
+| `wann` | time of the last position |
+| `faehrt`, `kmh` | `true` while it moves, with the speed |
+| `seit` | parked at this place since |
+| `verloren` | `true` when it was last seen driving and has not reported since |
+| `zuhause` | `true` / `false`; shown as “at home” in green |
+| `ort`, `ortKm`, `land` | nearest place, distance to its centre in km (up to 2.5 km reads “in”, beyond “near”), country code when abroad |
+| `km` | distance from home |
+| `akku` | battery of the tracker in percent; mentioned below 20 |
+
+A tracker that only reports while driving is silent for days when parked — that is normal, so the tile does not warn
+about an old `wann`, only about an old file.
 
 ## Try it without ioBroker
 
@@ -156,6 +191,13 @@ energy arrive live over the socket; the other tiles ask every 5 seconds (or 90 s
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+
+### 0.5.0 (2026-12-08)
+- Kitchen timers: the running timers of your Echo devices (alexa2 adapter) with a large countdown; the tile appears
+  only while a timer runs and sits at the top of the right column
+- Vehicles: says in words where your vehicles are, from a JSON file of a script of your own (no coordinates needed)
+- Weather and fuel prices use the reader's number format (3,3° and 2,01 € in German); the rain total of a day is
+  rounded (it could read 8.409999999999998 mm)
 
 ### 0.4.2 (2026-12-06)
 - After a lost connection (Wi-Fi gone, web adapter restarted) all values are read again. Before, a value that changed

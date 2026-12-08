@@ -165,6 +165,23 @@ const de = {
   tileInbox: "Posteingang",
   tileSpeed: "Internet",
   tileSettings: "Infos & Diagnose",
+  tileTimers: "Timer",
+  timerDone: "Fertig!",
+  timerLeft: "noch {time}",
+  timerEnds: "fertig um {time}",
+  tileVehicles: "Fahrzeuge",
+  vehHome: "zu Hause",
+  vehIn: "in {place}",
+  vehNear: "bei {place}",
+  vehUnknown: "Ort unbekannt",
+  vehDriving: "fährt",
+  vehParked: "steht",
+  vehParkedSince: "steht seit {time}",
+  vehLost: "zuletzt unterwegs gesehen, {time}",
+  vehFromHome: "{km} km von zu Hause",
+  vehStale: "Stand {time} – die Angaben sind alt",
+  vehNone: "Keine Angaben vorhanden",
+  vehBattery: "Akku des Trackers {n} %",
   mower: "Rasenmäher",
   mowerHelp: "Der Mäher braucht Hilfe",
   vacuum: "Staubsauger",
@@ -343,6 +360,23 @@ const en: typeof de = {
   tileInbox: "Inbox",
   tileSpeed: "Internet",
   tileSettings: "Info & diagnostics",
+  tileTimers: "Timers",
+  timerDone: "Done!",
+  timerLeft: "{time} left",
+  timerEnds: "done at {time}",
+  tileVehicles: "Vehicles",
+  vehHome: "at home",
+  vehIn: "in {place}",
+  vehNear: "near {place}",
+  vehUnknown: "place unknown",
+  vehDriving: "driving",
+  vehParked: "parked",
+  vehParkedSince: "parked since {time}",
+  vehLost: "last seen driving, {time}",
+  vehFromHome: "{km} km from home",
+  vehStale: "As of {time} – this is old",
+  vehNone: "No data",
+  vehBattery: "Tracker battery {n} %",
   mower: "Robot mower",
   mowerHelp: "The mower needs help",
   vacuum: "Robot vacuum",
@@ -376,6 +410,20 @@ export function t(key: Key, vars: Record<string, string | number> = {}): string 
 export function number1(x: number | null): string {
   if (x === null) return "–";
   return x.toLocaleString(lang.value === "de" ? "de-DE" : "en-GB", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+}
+
+/** At most one decimal, in the reader's notation: 8.409999 → "8,4" (de) / "8.4" (en), 8 → "8". */
+export function upTo1(x: number | null | undefined): string {
+  if (x === null || x === undefined || !Number.isFinite(x)) return "–";
+  const r = Math.round(x * 10) / 10;
+  return (r === 0 ? 0 : r).toLocaleString(lang.value === "de" ? "de-DE" : "en-GB", { maximumFractionDigits: 1 });
+}
+
+/** A price with two decimals; `signed` puts a plus in front of a rise (for differences). */
+export function price(x: number | null | undefined, signed = false): string {
+  if (x === null || x === undefined || !Number.isFinite(x)) return "–";
+  return x.toLocaleString(lang.value === "de" ? "de-DE" : "en-GB",
+    { minimumFractionDigits: 2, maximumFractionDigits: 2, signDisplay: signed ? "exceptZero" : "auto" });
 }
 
 export function clock(d: Date): string {

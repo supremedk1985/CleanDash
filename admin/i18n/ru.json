@@ -96,5 +96,9 @@
   "Fireplace monitor: datapoint folder (optional)": "Контроль камина: папка точек данных (необязательно)",
   "Folder with temperatur, zustand, kraft, … (see README). The tile shows only while the fire burns": "Папка с temperatur, zustand, kraft, … (см. README). Плитка видна только пока горит огонь",
   "Warn below this humidity (%)": "Предупреждать ниже этой влажности (%)",
-  "A notice names every room that is drier; it goes away 3 % above. 0 = no warning": "Сообщение называет каждую более сухую комнату; исчезает на 3 % выше. 0 = без предупреждения"
+  "A notice names every room that is drier; it goes away 3 % above. 0 = no warning": "Сообщение называет каждую более сухую комнату; исчезает на 3 % выше. 0 = без предупреждения",
+  "Vehicles: JSON file of a script of your own": "Транспорт: JSON-файл собственного скрипта",
+  "Says where the vehicles are, in words (format: see README), e.g. http://192.168.1.10/vehicles.json": "Сообщает словами, где находятся транспортные средства (формат: см. README), например http://192.168.1.10/vehicles.json",
+  "Kitchen timers (alexa2 adapter): pick every Echo device whose timers the dashboard should show. The tile appears only while a timer runs.": "Кухонные таймеры (адаптер alexa2): выберите каждое устройство Echo, таймеры которого должна показывать панель. Плитка появляется только пока идёт таймер.",
+  "Echo device": "Устройство Echo"
 }

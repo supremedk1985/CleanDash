@@ -78,6 +78,10 @@ export interface RawConfig {
   stovePrefix?: string;
   callDatapoint?: string;
   callLabel?: string;
+  /** Echo devices (alexa2 adapter) whose running timers are shown; `device` is the device folder */
+  timerDevices?: { name?: string; device?: string }[];
+  /** JSON file of a script of your own that says where the vehicles are (README) */
+  vehiclesUrl?: string;
   showSettingsPanel?: boolean;
   confirmWrites?: ConfirmMode;
   theme?: ThemeMode;

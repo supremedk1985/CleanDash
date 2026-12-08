@@ -3,6 +3,7 @@ import { fuel } from "../../features/fuel";
 import { computed } from "vue";
 import FuelIcon from "./FuelIcon.vue";
 import { istHandy } from "../../lib/phone";
+import { price } from "../../lib/i18n";
 
 // Jede Sorte färbt sich nach IHREM Delta — vorher hing auch das Diesel-Icon
 // am E10-Preis und war damit schlicht falsch.
@@ -20,8 +21,8 @@ const dieselFarbe = computed(() => deltaFarbe(fuel.value.diesel.delta));
           <FuelIcon :size="istHandy ? 70 : 130" :color="`var(${e10Farbe})`" />
         </div>
         <div class="flex-1 pt-1 sm:pt-3">
-          <div class="text-4xl sm:text-6xl text-right"> {{ fuel.e10.price }} € </div>
-          <div class="text-lg sm:text-2xl text-right"> {{ fuel.e10.delta }} €
+          <div class="text-4xl sm:text-6xl text-right"> {{ price(fuel.e10.price) }} € </div>
+          <div class="text-lg sm:text-2xl text-right"> {{ price(fuel.e10.delta, true) }} €
           </div>
         </div>
       </div>
@@ -31,8 +32,8 @@ const dieselFarbe = computed(() => deltaFarbe(fuel.value.diesel.delta));
           <FuelIcon :size="istHandy ? 70 : 130" :color="`var(${dieselFarbe})`" />
         </div>
         <div class="flex-1 pt-1 sm:pt-3">
-          <div class="text-4xl sm:text-6xl text-right"> {{ fuel.diesel.price }} € </div>
-          <div class="text-lg sm:text-2xl text-right"> {{ fuel.diesel.delta }} €
+          <div class="text-4xl sm:text-6xl text-right"> {{ price(fuel.diesel.price) }} € </div>
+          <div class="text-lg sm:text-2xl text-right"> {{ price(fuel.diesel.delta, true) }} €
           </div>
         </div>
       </div>

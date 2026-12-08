@@ -13,6 +13,7 @@
 import { computed } from "vue";
 import type { WetterTag } from "../lib/weatherData";
 import { isDark } from "../lib/store";
+import { upTo1 } from "../lib/i18n";
 
 const props = withDefaults(defineProps<{ tag: WetterTag; titel?: string; hoehe?: number; jetzt?: Date | null; schrift?: number }>(), {
   titel: "",
@@ -89,13 +90,13 @@ const maxWahrsch = computed(() => Math.max(0, ...stunden.value.map((s) => s?.wah
   <div class="regen-zeitleiste">
     <div v-if="titel" class="flex items-baseline justify-between text-xs mb-1">
       <span class="font-semibold">{{ titel }}</span>
-      <span class="text-gray-500 dark:text-gray-400 tabular-nums">{{ regenSumme }} mm · bis {{ maxWahrsch }} %</span>
+      <span class="text-gray-500 dark:text-gray-400 tabular-nums">{{ upTo1(regenSumme) }} mm · bis {{ maxWahrsch }} %</span>
     </div>
     <svg
       :viewBox="`0 0 ${B} ${hoehe}`"
       class="w-full h-auto block"
       role="img"
-      :aria-label="`Regen und Temperatur ${titel || tag.datum}: ${regenSumme} mm, Regenwahrscheinlichkeit bis ${maxWahrsch} %`"
+      :aria-label="`Regen und Temperatur ${titel || tag.datum}: ${upTo1(regenSumme)} mm, Regenwahrscheinlichkeit bis ${maxWahrsch} %`"
     >
       <line x1="0" :x2="B" :y1="GRUND" :y2="GRUND" :stroke="farben.linie" stroke-width="1" />
       <g v-for="b in balken" :key="b.h">

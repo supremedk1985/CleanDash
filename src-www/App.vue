@@ -20,6 +20,8 @@ import Dishwasher from "./components/kitchen/Dishwasher.vue";
 import Paperless from "./components/kitchen/Paperless.vue";
 import Kamin from "./components/kitchen/Kamin.vue";
 import Speedtest from "./components/kitchen/Speedtest.vue";
+import Timers from "./components/kitchen/Timers.vue";
+import Vehicles from "./components/kitchen/Vehicles.vue";
 import SettingsPanel from "./components/kitchen/Config.vue";
 import { config, connected, demo, errorText, lastContact, loading, onConfig, rawConfig, start } from "./lib/store";
 import { clock, t } from "./lib/i18n";
@@ -36,6 +38,8 @@ import { kaminFeature, kaminSichtbar } from "./features/kamin";
 import { printer3dFeature, printer_3d } from "./features/printer3d";
 import { roborockFeature } from "./features/roborock";
 import { speedtestFeature } from "./features/speedtest";
+import { timersFeature, timersVisible } from "./features/timers";
+import { vehiclesFeature } from "./features/vehicles";
 import { arrange, draft, finishMoving, moveRequested, moveTile, PINNED, resetDraft, savedLayout, startMoving, toggleHidden, type TileDef } from "./lib/layout";
 import { beiRuhe } from "./lib/idle";
 
@@ -48,6 +52,7 @@ onConfig.push((r) => {
     [r.fuelInstance, fuelFeature], [r.dehumidifierDevice, luftentfeuchterFeature], [r.mowerDevice, navimowFeature],
     [r.paperlessCount, paperlessFeature], [r.printerInstance, printer3dFeature], [r.vacuumDevice, roborockFeature],
     [r.speedtestUrl, speedtestFeature], [r.stovePrefix, kaminFeature],
+    [r.timerDevices?.some((d) => d?.device), timersFeature], [r.vehiclesUrl, vehiclesFeature],
   ];
   startPolling(on.filter(([set]) => !!set).map(([, m]) => m));
 });
@@ -74,11 +79,14 @@ const tiles = computed(() => {
     { id: "mower", col: 1, on: !!x.mowerDevice, comp: Navimow, name: t("tileMower") },
     { id: "shopping", col: 1, on: !!x.shoppingLists?.length, comp: ShoppingList, name: t("tileShopping") },
     { id: "printer", col: 1, on: !!x.printerInstance, comp: Printer3D, name: t("tilePrinter") },
+    // only while a timer runs: comes and goes by itself, at the very top of the right column (`top` below)
+    { id: "timers", col: 2, on: !!x.timerDevices?.some((d) => d?.device) && timersVisible.value, comp: Timers, name: t("tileTimers") },
     // only while the fire burns: the tile comes and goes by itself and sits at the top of the right column (`top` below)
     { id: "stove", col: 2, on: !!x.stovePrefix && kaminSichtbar.value, comp: Kamin, name: t("tileStove") },
     { id: "fuel", col: 2, on: !!x.fuelInstance, comp: Fuel, name: t("tileFuel") },
     { id: "dehumidifier", col: 2, on: !!x.dehumidifierDevice, comp: Luftentfeuchter, name: t("tileDehumidifier") },
     { id: "vacuum", col: 2, on: !!x.vacuumDevice, comp: Roborock, name: t("tileVacuum") },
+    { id: "vehicles", col: 2, on: !!x.vehiclesUrl, comp: Vehicles, name: t("tileVehicles") },
     { id: "call", col: 2, on: !!x.callDatapoint, comp: Call2ComeDown, name: x.callLabel || t("tileCall") },
     { id: "fundus", col: 2, on: !!x.fundusUrl, comp: Fundus, name: "Fundus" },
     { id: "dishwasher", col: 2, on: !!x.dishwasherDevice, comp: Dishwasher, name: t("tileDishwasher") },
@@ -91,7 +99,8 @@ const tiles = computed(() => {
 const byId = computed(() => Object.fromEntries(tiles.value.map((d) => [d.id, d])));
 const moving = computed(() => draft.value !== null);
 const shown = computed(() => arrange(tiles.value, draft.value ?? savedLayout.value,
-  { moving: moving.value, raise: printing.value ? "printer" : undefined, top: kaminSichtbar.value ? "stove" : undefined }));
+  { moving: moving.value, raise: printing.value ? "printer" : undefined,
+    top: [...(timersVisible.value ? ["timers"] : []), ...(kaminSichtbar.value ? ["stove"] : [])] }));
 
 watch(moveRequested, () => startMoving(arrange(tiles.value, savedLayout.value, { moving: true })));
 // a tablet left in move mode goes back to normal after a few minutes untouched, without saving
@@ -129,7 +138,8 @@ function hide(id: string) {
 const empty = () => {
   const c = config.value;
   return !c || (!c.rooms.length && !c.lamps.length && !c.weather && !c.energy && !c.trash && !c.dishwasher && !c.shoppingLists.length
-    && !r.value.aufgabenUrl && !r.value.mowerDevice && !r.value.vacuumDevice && !r.value.fuelInstance);
+    && !r.value.aufgabenUrl && !r.value.mowerDevice && !r.value.vacuumDevice && !r.value.fuelInstance
+    && !r.value.vehiclesUrl && !r.value.timerDevices?.length);
 };
 </script>
 

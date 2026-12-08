@@ -96,5 +96,9 @@
   "Fireplace monitor: datapoint folder (optional)": "Haardbewaking: map met datapunten (optioneel)",
   "Folder with temperatur, zustand, kraft, … (see README). The tile shows only while the fire burns": "Map met temperatur, zustand, kraft, … (zie README). De tegel verschijnt alleen zolang het vuur brandt",
   "Warn below this humidity (%)": "Waarschuwen onder deze luchtvochtigheid (%)",
-  "A notice names every room that is drier; it goes away 3 % above. 0 = no warning": "Een melding noemt elke kamer die droger is; ze verdwijnt 3 % erboven. 0 = geen waarschuwing"
+  "A notice names every room that is drier; it goes away 3 % above. 0 = no warning": "Een melding noemt elke kamer die droger is; ze verdwijnt 3 % erboven. 0 = geen waarschuwing",
+  "Vehicles: JSON file of a script of your own": "Voertuigen: JSON-bestand van een eigen script",
+  "Says where the vehicles are, in words (format: see README), e.g. http://192.168.1.10/vehicles.json": "Zegt in woorden waar de voertuigen zijn (formaat: zie README), bijv. http://192.168.1.10/vehicles.json",
+  "Kitchen timers (alexa2 adapter): pick every Echo device whose timers the dashboard should show. The tile appears only while a timer runs.": "Keukentimers (alexa2-adapter): kies elk Echo-apparaat waarvan het dashboard de timers moet tonen. De tegel verschijnt alleen zolang er een timer loopt.",
+  "Echo device": "Echo-apparaat"
 }

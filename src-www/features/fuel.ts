@@ -28,7 +28,8 @@ async function fetchEntry(kind: "e10" | "diesel"): Promise<FuelEntry> {
     fetchState<number>(`${inst()}.stations.cheapest.${kind}.short`),
     fetchState<number>(`${inst()}.stations.cheapest.${kind}.difference`),
   ]);
-  return { station, price, delta };
+  // the adapter writes the short price as text ("2.01"); the tile formats numbers
+  return { station, price: Number(price), delta: Number(delta) };
 }
 
 async function poll() {

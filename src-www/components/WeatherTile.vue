@@ -6,7 +6,7 @@ import { weather, wetterstunden, startHourly } from "../lib/weatherData";
 import { getWeatherIconClass } from "../lib/weatherIcon";
 import WeatherDetailsDialog from "./WeatherDetailsDialog.vue";
 import RegenZeitleiste from "./RainTimeline.vue";
-import { t } from "../lib/i18n";
+import { t, upTo1 } from "../lib/i18n";
 
 startHourly();
 
@@ -73,7 +73,7 @@ function uhr(ts: number): string {
 const heuteDetails = computed(() => {
   const c = weather.value.current;
   return [
-    { icon: "wi-thermometer", label: "jetzt", wert: `${Math.round(c.temperature * 10) / 10} °C` },
+    { icon: "wi-thermometer", label: "jetzt", wert: `${upTo1(c.temperature)} °C` },
     { icon: "wi-strong-wind", label: "Böen", wert: `${Math.round(c.windGust)} km/h` },
     { icon: "wi-humidity", label: "Luft", wert: `${Math.round(c.humidity)} %` },
     { icon: "wi-barometer", label: "Druck", wert: `${Math.round(c.pressure)} hPa` },
@@ -103,8 +103,8 @@ const heuteDetails = computed(() => {
             <div class="min-w-0">
               <div class="text-lg font-semibold">Heute</div>
               <div class="text-3xl leading-tight tabular-nums">
-                {{ forecast[0].temp_max }}<span class="font-light">°</span>
-                <span class="text-lg font-light text-gray-500 dark:text-gray-400">/ {{ forecast[0].temp_min }}°</span>
+                {{ upTo1(forecast[0].temp_max) }}<span class="font-light">°</span>
+                <span class="text-lg font-light text-gray-500 dark:text-gray-400">/ {{ upTo1(forecast[0].temp_min) }}°</span>
               </div>
               <div class="text-sm">{{ forecast[0].condition }}</div>
             </div>
@@ -144,14 +144,14 @@ const heuteDetails = computed(() => {
               <div class="min-w-0">
                 <div class="font-semibold">{{ day.day }}</div>
                 <div class="text-xl leading-tight tabular-nums">
-                  {{ day.temp_max }}<span class="font-light">°</span>
-                  <span class="text-sm font-light text-gray-500 dark:text-gray-400">/ {{ day.temp_min }}°</span>
+                  {{ upTo1(day.temp_max) }}<span class="font-light">°</span>
+                  <span class="text-sm font-light text-gray-500 dark:text-gray-400">/ {{ upTo1(day.temp_min) }}°</span>
                 </div>
               </div>
               <!-- Handy: Wetterlage, Wind und Regen als eigene Zeile, daneben brach die Temperatur um (27.10.) -->
               <div class="w-full sm:w-auto sm:ml-auto sm:text-right text-xs text-gray-500 dark:text-gray-400 min-w-0">
                 <div class="truncate">{{ day.condition }}</div>
-                <div class="whitespace-nowrap">🌬 {{ day.wind }} km/h · 🌧 {{ day.rain }} mm</div>
+                <div class="whitespace-nowrap">🌬 {{ day.wind }} km/h · 🌧 {{ upTo1(day.rain) }} mm</div>
               </div>
             </div>
             <RegenZeitleiste v-if="wetterstunden.tage[i + 1]" class="mt-1" :tag="wetterstunden.tage[i + 1]" :hoehe="120" :schrift="15" />

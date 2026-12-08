@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "cleandash",
-    "version": "0.4.2",
+    "version": "0.5.0",
     "news": {
+      "0.5.0": {
+        "en": "New tiles: kitchen timers of your Echo devices (alexa2 adapter) with a large countdown, shown only while a timer runs, and “Vehicles”, which says in words where your vehicles are from a file of your own script. Weather and fuel prices now use the reader's number format; the rain total is rounded.",
+        "de": "Neue Kacheln: Küchen-Timer der Echo-Geräte (alexa2-Adapter) mit großem Countdown, nur sichtbar, solange ein Timer läuft, und „Fahrzeuge“, die aus der Datei eines eigenen Skripts in Worten sagt, wo die Fahrzeuge sind. Wetter und Spritpreise in der Zahlenschreibweise des Lesers; die Regensumme ist gerundet.",
+        "ru": "Новые плитки: кухонные таймеры устройств Echo (адаптер alexa2) с крупным обратным отсчётом, видны только пока идёт таймер, и «Транспорт» — словами сообщает, где находятся транспортные средства, по файлу собственного скрипта. Погода и цены на топливо в числовом формате читателя; сумма осадков округляется.",
+        "pt": "Novos mosaicos: temporizadores de cozinha dos dispositivos Echo (adaptador alexa2) com contagem regressiva grande, visíveis apenas enquanto um temporizador decorre, e “Veículos”, que diz por palavras onde estão os veículos a partir de um ficheiro de um script próprio. Meteorologia e preços dos combustíveis no formato numérico do leitor; o total de chuva é arredondado.",
+        "nl": "Nieuwe tegels: keukentimers van de Echo-apparaten (alexa2-adapter) met grote aftelklok, alleen zichtbaar zolang er een timer loopt, en “Voertuigen”, die in woorden zegt waar de voertuigen zijn op basis van een bestand van een eigen script. Weer en brandstofprijzen in de getalnotatie van de lezer; de regensom is afgerond.",
+        "fr": "Nouvelles tuiles : minuteurs de cuisine des appareils Echo (adaptateur alexa2) avec grand compte à rebours, visibles seulement lorsqu'un minuteur est en cours, et « Véhicules », qui indique en toutes lettres où se trouvent les véhicules à partir du fichier d'un script personnel. Météo et prix des carburants au format numérique du lecteur ; le cumul de pluie est arrondi.",
+        "it": "Nuovi riquadri: timer da cucina dei dispositivi Echo (adattatore alexa2) con grande conto alla rovescia, visibili solo mentre un timer è in corso, e “Veicoli”, che indica a parole dove si trovano i veicoli da un file di un proprio script. Meteo e prezzi del carburante nel formato numerico del lettore; il totale della pioggia è arrotondato.",
+        "es": "Nuevos mosaicos: temporizadores de cocina de los dispositivos Echo (adaptador alexa2) con cuenta atrás grande, visibles solo mientras hay un temporizador en marcha, y «Vehículos», que indica con palabras dónde están los vehículos a partir del archivo de un script propio. El tiempo y los precios del combustible en el formato numérico del lector; el total de lluvia se redondea.",
+        "pl": "Nowe kafelki: minutniki kuchenne urządzeń Echo (adapter alexa2) z dużym odliczaniem, widoczne tylko wtedy, gdy działa minutnik, oraz „Pojazdy”, który słownie podaje, gdzie są pojazdy, na podstawie pliku własnego skryptu. Pogoda i ceny paliw w zapisie liczbowym czytelnika; suma opadów jest zaokrąglana.",
+        "uk": "Нові плитки: кухонні таймери пристроїв Echo (адаптер alexa2) з великим зворотним відліком, видимі лише поки працює таймер, і «Транспорт», яка словами повідомляє, де перебувають транспортні засоби, з файлу власного скрипту. Погода й ціни на пальне в числовому форматі читача; сума опадів округлюється.",
+        "zh-cn": "新增磁贴：Echo 设备的厨房计时器（alexa2 适配器），以大号倒计时显示，仅在计时器运行时可见；以及“车辆”，根据自编脚本生成的文件用文字说明车辆的位置。天气和油价采用读者的数字格式；降雨总量已取整。"
+      },
       "0.4.2": {
         "en": "After a lost connection (Wi-Fi gone, web adapter restarted) the dashboard reads all values again; before, whatever changed in between stayed wrong until its next change.",
         "de": "Nach einer unterbrochenen Verbindung (WLAN weg, Web-Adapter neu gestartet) liest das Dashboard alle Werte neu; vorher blieb falsch, was sich in der Pause geändert hatte, bis zur nächsten Änderung.",
@@ -196,6 +209,8 @@
     "dehumidifierDevice": "",
     "callDatapoint": "",
     "callLabel": "",
+    "timerDevices": [],
+    "vehiclesUrl": "",
     "paperlessCount": "",
     "speedtestUrl": "",
     "aufgabenUrl": "",

@@ -6,6 +6,7 @@ import { weather, wetterstunden } from "../lib/weatherData";
 import { getWeatherIconClass } from "../lib/weatherIcon";
 import { isDark } from "../lib/store";
 import RegenZeitleiste from "./RainTimeline.vue";
+import { upTo1 } from "../lib/i18n";
 
 const visible = defineModel<boolean>("visible", { default: false });
 const props = withDefaults(defineProps<{ tab?: "woche" | "stunden" }>(), { tab: "woche" });
@@ -100,7 +101,7 @@ const rainChartConfig = computed(() => {
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (ctx: any) => `${ctx.parsed.y} mm` } } },
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (ctx: any) => `${upTo1(ctx.parsed.y)} mm` } } },
       scales: {
         x: { ticks: { color: c.textSecondary }, grid: { display: false } },
         y: { ticks: { color: c.textSecondary }, grid: { color: c.gridline }, title: { display: true, text: "mm", color: c.muted } },
@@ -131,9 +132,9 @@ const rainChartConfig = computed(() => {
             <div v-for="d in week" :key="d.day" class="text-center p-2 rounded-lg border dark:border-gray-700">
               <div class="font-semibold text-sm">{{ d.day }}</div>
               <i :class="['wi', d.icon]" style="font-size: 2.5rem" class="my-1 block"></i>
-              <div class="text-sm">{{ d.temp_max }}°</div>
-              <div class="text-xs font-light">{{ d.temp_min }}°</div>
-              <div class="text-xs font-light mt-1">🌧 {{ d.rain }} mm</div>
+              <div class="text-sm">{{ upTo1(d.temp_max) }}°</div>
+              <div class="text-xs font-light">{{ upTo1(d.temp_min) }}°</div>
+              <div class="text-xs font-light mt-1">🌧 {{ upTo1(d.rain) }} mm</div>
             </div>
           </div>
         </div>
@@ -143,7 +144,7 @@ const rainChartConfig = computed(() => {
             <div class="grid grid-cols-3 gap-3 text-center">
               <div>
                 <div class="font-light text-sm">Temperatur</div>
-                <div class="text-lg font-semibold">{{ current.temperature.toFixed(1) }}°C</div>
+                <div class="text-lg font-semibold">{{ upTo1(current.temperature) }} °C</div>
               </div>
               <div>
                 <div class="font-light text-sm">Wind</div>

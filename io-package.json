@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "cleandash",
-    "version": "0.5.0",
+    "version": "0.5.1",
     "news": {
+      "0.5.1": {
+        "en": "For kiosk apps and wall frames around the page: `data-attention` on <html> says that a kitchen timer runs or a notice is shown.",
+        "de": "Für Kiosk-Apps und Bilderrahmen um die Seite herum: `data-attention` am <html> sagt, dass ein Küchen-Timer läuft oder eine Meldung angezeigt wird.",
+        "ru": "Для киоск-приложений и фоторамок вокруг страницы: `data-attention` у <html> сообщает, что идёт кухонный таймер или показано уведомление.",
+        "pt": "Para aplicações de quiosque e molduras em volta da página: `data-attention` em <html> indica que um temporizador de cozinha está a decorrer ou que há um aviso visível.",
+        "nl": "Voor kiosk-apps en fotolijsten rond de pagina: `data-attention` op <html> zegt dat er een keukentimer loopt of een melding wordt getoond.",
+        "fr": "Pour les applications kiosque et cadres photo autour de la page : `data-attention` sur <html> indique qu'un minuteur de cuisine est en cours ou qu'un avis est affiché.",
+        "it": "Per app kiosk e cornici attorno alla pagina: `data-attention` su <html> indica che un timer da cucina è in corso o che è mostrato un avviso.",
+        "es": "Para aplicaciones de quiosco y marcos alrededor de la página: `data-attention` en <html> indica que hay un temporizador de cocina en marcha o un aviso visible.",
+        "pl": "Dla aplikacji kiosk i ramek wokół strony: `data-attention` w <html> informuje, że działa minutnik kuchenny lub wyświetlane jest powiadomienie.",
+        "uk": "Для кіоск-застосунків і фоторамок навколо сторінки: `data-attention` у <html> повідомляє, що працює кухонний таймер або показано сповіщення.",
+        "zh-cn": "面向包裹页面的自助终端应用和相框：<html> 上的 `data-attention` 表示厨房计时器正在运行或正在显示通知。"
+      },
       "0.5.0": {
         "en": "New tiles: kitchen timers of your Echo devices (alexa2 adapter) with a large countdown, shown only while a timer runs, and “Vehicles”, which says in words where your vehicles are from a file of your own script. Weather and fuel prices now use the reader's number format; the rain total is rounded.",
         "de": "Neue Kacheln: Küchen-Timer der Echo-Geräte (alexa2-Adapter) mit großem Countdown, nur sichtbar, solange ein Timer läuft, und „Fahrzeuge“, die aus der Datei eines eigenen Skripts in Worten sagt, wo die Fahrzeuge sind. Wetter und Spritpreise in der Zahlenschreibweise des Lesers; die Regensumme ist gerundet.",

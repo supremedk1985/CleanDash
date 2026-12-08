@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, watch, type Component } from "vue";
+import { computed, onMounted, onUnmounted, ref, watch, watchEffect, type Component } from "vue";
 import HouseTile from "./components/HouseTile.vue";
 import WeatherTile from "./components/WeatherTile.vue";
 import EnergyTile from "./components/EnergyTile.vue";
@@ -42,6 +42,8 @@ import { timersFeature, timersVisible } from "./features/timers";
 import { vehiclesFeature } from "./features/vehicles";
 import { arrange, draft, finishMoving, moveRequested, moveTile, PINNED, resetDraft, savedLayout, startMoving, toggleHidden, type TileDef } from "./lib/layout";
 import { beiRuhe } from "./lib/idle";
+import { attentionWords, showAttention } from "./lib/attention";
+import { notices } from "./lib/notices";
 
 const now = ref(new Date());
 let timer: number | undefined;
@@ -61,6 +63,8 @@ onMounted(() => {
   void start();
 });
 onUnmounted(() => clearInterval(timer));
+// for a host around the page (kiosk app, wall frame): what wants to be seen right now -- see lib/attention.ts
+watchEffect(() => showAttention(document.documentElement, attentionWords(notices.value.length, timersVisible.value)));
 
 const r = computed(() => rawConfig.value);
 /** A running print moves the printer up to second place in the middle column (as on the kitchen dashboard). */

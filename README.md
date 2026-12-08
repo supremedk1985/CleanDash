@@ -156,6 +156,13 @@ tile only puts it into words. Times as ISO strings:
 A tracker that only reports while driving is silent for days when parked — that is normal, so the tile does not warn
 about an old `wann`, only about an old file.
 
+## Inside a kiosk app or a wall frame
+
+A host around the page can ask whether the dashboard has something to say right now: while a kitchen timer runs or a
+notice lies over the page, `<html>` carries `data-attention="timers"`, `"notices"` or `"timers notices"`; otherwise the
+attribute is absent. A photo frame that takes over while the room is empty can use it to leave the dashboard alone as
+long as a timer runs.
+
 ## Try it without ioBroker
 
 ```sh
@@ -191,6 +198,9 @@ energy arrive live over the socket; the other tiles ask every 5 seconds (or 90 s
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+
+### 0.5.1 (2026-12-08)
+- `data-attention` on `<html>` tells a kiosk app around the page that a timer runs or a notice is shown
 
 ### 0.5.0 (2026-12-08)
 - Kitchen timers: the running timers of your Echo devices (alexa2 adapter) with a large countdown; the tile appears

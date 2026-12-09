@@ -49,7 +49,7 @@
     "@mdi/font": "^7.4.47",
     "@mdi/js": "^7.4.47",
     "@types/node": "^22.20.5",
-    "@vitejs/plugin-vue": "^6.0.1",
+    "@vitejs/plugin-vue": "^6.1.0",
     "autoprefixer": "^10.4.21",
     "chart.js": "^4.5.0",
     "postcss": "^8.5.6",

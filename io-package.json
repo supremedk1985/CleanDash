@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "cleandash",
-    "version": "0.5.1",
+    "version": "0.5.2",
     "news": {
+      "0.5.2": {
+        "en": "New theme “From the kiosk app (room light)”: a kiosk app around the page reports the room light (`data-room-light` on <html>) and the page turns dark or light. Automatic stays as it was.",
+        "de": "Neues Aussehen „Von der Kiosk-App (Raumlicht)“: Eine Kiosk-App um die Seite meldet das Raumlicht (`data-room-light` am <html>), und die Seite wird dunkel oder hell. „Automatisch“ bleibt, wie es war.",
+        "ru": "Новая тема «От киоск-приложения (освещение комнаты)»: киоск-приложение вокруг страницы сообщает об освещении (`data-room-light` у <html>), и страница становится тёмной или светлой. «Автоматически» остаётся прежним.",
+        "pt": "Novo tema “Da aplicação de quiosque (luz da divisão)”: uma aplicação de quiosque em volta da página indica a luz da divisão (`data-room-light` em <html>) e a página fica escura ou clara. “Automático” mantém-se.",
+        "nl": "Nieuw thema „Van de kiosk-app (licht in de ruimte)”: een kiosk-app rond de pagina meldt het licht (`data-room-light` op <html>) en de pagina wordt donker of licht. „Automatisch” blijft zoals het was.",
+        "fr": "Nouveau thème « Depuis l’application kiosque (lumière de la pièce) » : une application kiosque autour de la page signale la lumière (`data-room-light` sur <html>) et la page passe en sombre ou en clair. « Automatique » reste inchangé.",
+        "it": "Nuovo tema “Dall’app kiosk (luce della stanza)”: un’app kiosk che contiene la pagina segnala la luce (`data-room-light` su <html>) e la pagina diventa scura o chiara. “Automatico” resta com’era.",
+        "es": "Nuevo tema «Desde la aplicación de quiosco (luz de la habitación)»: una aplicación de quiosco que rodea la página indica la luz (`data-room-light` en <html>) y la página se oscurece o se aclara. «Automático» sigue igual.",
+        "pl": "Nowy motyw „Z aplikacji kioskowej (światło w pomieszczeniu)”: aplikacja kioskowa wokół strony zgłasza światło (`data-room-light` na <html>), a strona staje się ciemna lub jasna. „Automatycznie” pozostaje bez zmian.",
+        "uk": "Нова тема «Від кіоск-застосунку (освітлення кімнати)»: кіоск-застосунок навколо сторінки повідомляє про освітлення (`data-room-light` на <html>), і сторінка стає темною або світлою. «Автоматично» лишається як було.",
+        "zh-cn": "新主题“由信息亭应用决定（房间光线）”：外层信息亭应用报告房间光线（<html> 上的 `data-room-light`），页面随之切换深色或浅色。“自动”保持不变。"
+      },
       "0.5.1": {
         "en": "For kiosk apps and wall frames around the page: `data-attention` on <html> says that a kitchen timer runs or a notice is shown.",
         "de": "Für Kiosk-Apps und Bilderrahmen um die Seite herum: `data-attention` am <html> sagt, dass ein Küchen-Timer läuft oder eine Meldung angezeigt wird.",

@@ -10,6 +10,7 @@ import { itemText, trashColors, type Item } from "./tiles";
 import type { ShoppingList } from "./config";
 import { setLanguage, t } from "./i18n";
 import { isDarkAt } from "./sun";
+import { roomLight } from "./attention";
 
 export const values = reactive<Record<string, unknown>>({});
 export const config = ref<Config | null>(null);
@@ -65,6 +66,7 @@ export async function start() {
     for (const f of onConfig) f(raw);
     applyTheme();
     setInterval(() => applyTheme(), 60_000);
+    globalThis.addEventListener?.("roomlight", () => applyTheme());   // a kiosk app reports the room light (attention.ts)
     if (config.value.trash) {
       source.readNative(`system.adapter.${config.value.trash.instance}`).then((n) => (trashColorMap.value = trashColors(n)), () => undefined);
     }
@@ -90,6 +92,7 @@ export function applyTheme(force?: boolean) {
   else if (manual !== null) dark = manual;
   else if (mode === "dark") dark = true;
   else if (mode === "light") dark = false;
+  else if (mode === "room" && roomLight(globalThis.document?.documentElement) !== null) dark = roomLight(globalThis.document?.documentElement) === "dim";
   else if (location.value.latitude !== undefined && location.value.longitude !== undefined) dark = isDarkAt(new Date(), location.value.latitude, location.value.longitude);
   else dark = globalThis.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false;
   document.documentElement.dataset.theme = dark ? "dark" : "light";

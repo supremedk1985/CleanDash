@@ -7,7 +7,8 @@
 
 export type WindowMode = "contact" | "handle" | "text";
 export type ConfirmMode = "all" | "bulk";
-export type ThemeMode = "auto" | "light" | "dark";
+/** "room": light or dark as a kiosk app around the page reports the room light (attention.ts); without one like "auto" */
+export type ThemeMode = "auto" | "light" | "dark" | "room";
 
 export interface RoomRow {
   name: string;
@@ -299,7 +300,7 @@ export function buildConfig(raw: RawConfig | null | undefined): Config {
     dishwasher: dishwasherBase ? { base: dishwasherBase } : undefined,
     shoppingLists,
     confirmWrites: r.confirmWrites === "bulk" ? "bulk" : "all",
-    theme: r.theme === "light" || r.theme === "dark" ? r.theme : "auto",
+    theme: r.theme === "light" || r.theme === "dark" || r.theme === "room" ? r.theme : "auto",
     floors,
     rooms,
     humidityMin: Math.min(positive(r.humidityMin, 0), 100),

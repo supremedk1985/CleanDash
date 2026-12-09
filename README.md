@@ -163,6 +163,11 @@ notice lies over the page, `<html>` carries `data-attention="timers"`, `"notices
 attribute is absent. A photo frame that takes over while the room is empty can use it to leave the dashboard alone as
 long as a timer runs.
 
+The other way round, the host can tell the page how light the room is: `data-room-light="dim"` or `"bright"` on
+`<html>`, followed by a `roomlight` event on `window`. With the theme “From the kiosk app (room light)” the page is dark
+in a dim room and light in a bright one; as long as no host says anything, it works like “Automatic” (sunrise and
+sunset). “Automatic” itself ignores the attribute.
+
 ## Try it without ioBroker
 
 ```sh
@@ -198,6 +203,11 @@ energy arrive live over the socket; the other tiles ask every 5 seconds (or 90 s
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+
+### 0.5.2 (2026-12-09)
+- New theme “From the kiosk app (room light)”: a kiosk app around the page reports the room light
+  (`data-room-light="dim"` or `"bright"` on `<html>`) and the page turns dark or light accordingly; without such an app
+  it works like “Automatic”, which stays as it was
 
 ### 0.5.1 (2026-12-08)
 - `data-attention` on `<html>` tells a kiosk app around the page that a timer runs or a notice is shown

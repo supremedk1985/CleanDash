@@ -29,6 +29,7 @@ export function getThemeDiagnostics(): Record<string, string | boolean> {
     out.sonnenuntergang = sunset.toLocaleTimeString();
     out.istDunkelzeit = isDarkAt(now, latitude, longitude);
   }
+  out.raumlicht = globalThis.document?.documentElement.getAttribute("data-room-light") ?? "keine Angabe";
   const o = manualOverride();
   out.gespeicherterOverride = o === null ? "keiner (Automatik aktiv)" : o ? "dunkel" : "hell";
   return out;

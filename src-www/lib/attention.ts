@@ -14,3 +14,15 @@ export function showAttention(root: Pick<Element, "setAttribute" | "removeAttrib
   if (words) root.setAttribute("data-attention", words);
   else root.removeAttribute("data-attention");
 }
+
+/**
+ * The other way round: a kiosk app with a light sensor (or a camera) may tell the page how light the room is.
+ *
+ * `data-room-light="dim"` or `"bright"` on `<html>`; without the attribute the page knows nothing about the room. The
+ * host fires a `roomlight` event on `window` after a change so that the page follows at once. Used by the theme
+ * "room": dark in a dim room, light in a bright one; without a host it works like "auto".
+ */
+export function roomLight(root: Pick<Element, "getAttribute"> | undefined): "dim" | "bright" | null {
+  const v = root?.getAttribute("data-room-light");
+  return v === "dim" || v === "bright" ? v : null;
+}

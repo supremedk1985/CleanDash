@@ -39,7 +39,7 @@
         "theme": {
           "type": "select",
           "label": "Light or dark",
-          "help": "Automatic uses sunrise and sunset at the location set in the ioBroker system settings",
+          "help": "Automatic uses sunrise and sunset at the location set in the ioBroker system settings. \u201cFrom the kiosk app\u201d lets an app around the page (such as CleanKiosk) decide by the room light; without one it works like Automatic",
           "options": [
             {
               "label": "Automatic",
@@ -52,6 +52,10 @@
             {
               "label": "Dark",
               "value": "dark"
+            },
+            {
+              "label": "From the kiosk app (room light)",
+              "value": "room"
             }
           ],
           "xs": 12,

@@ -11,6 +11,11 @@ describe("buildConfig", () => {
     expect(c.theme).toBe("auto");
   });
 
+  it("keeps the theme choices, the kiosk app's room light included", () => {
+    for (const t of ["auto", "light", "dark", "room"] as const) expect(buildConfig({ theme: t }).theme).toBe(t);
+    expect(buildConfig({ theme: "sepia" as never }).theme).toBe("auto");
+  });
+
   it("bundles light rows with the same name and room into one lamp", () => {
     const c = buildConfig({
       rooms: [{ name: "Living" }],

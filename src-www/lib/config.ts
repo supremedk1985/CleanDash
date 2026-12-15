@@ -83,6 +83,8 @@ export interface RawConfig {
   timerDevices?: { name?: string; device?: string }[];
   /** JSON file of a script of your own that says where the vehicles are (README) */
   vehiclesUrl?: string;
+  /** map pictures for the trip window: empty = OpenStreetMap, "off" = no map, else a URL with {z} {x} {y} */
+  vehiclesMapTiles?: string;
   showSettingsPanel?: boolean;
   confirmWrites?: ConfirmMode;
   theme?: ThemeMode;

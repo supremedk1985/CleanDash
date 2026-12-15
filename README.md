@@ -32,7 +32,7 @@ devices, instances and addresses all come from the settings.
 | **Fuel prices** | tankerkoenig adapter | Your stations, cheapest first |
 | **Dehumidifier** | sonoff adapter (Tasmota plug) | On/off, power, energy today; the 24-hour and 7-day history needs the history adapter logging `POWER` and `ENERGY_Power` |
 | **Kitchen timers** | alexa2 adapter | Every running timer of the Echo devices you pick, with a countdown large enough to read from across the room, its name and the time it ends — the tile appears only while a timer runs. Display only: timers are set and stopped by voice |
-| **Vehicles** | JSON file | Where your vehicles are, in words: at home, in or near a place, driving or parked and since when ([format](#data-formats)) |
+| **Vehicles** | JSON file | Where your vehicles are, in words: at home, in or near a place, driving or parked and since when ([format](#data-formats)); tap a vehicle for its trips of the last weeks with the route on a map, distances, stops and the tracker |
 | **Call button** | any boolean datapoint | One big button that sets it to `true` (for example a doorbell for the kids' rooms) |
 | **Documents in the inbox** | any number datapoint | The count, for example from a Paperless script |
 | **Internet speed** | JSON file | Download, upload, ping from a measuring script of your own, rated against your own average ([format](#data-formats)) |
@@ -152,9 +152,45 @@ tile only puts it into words. Times as ISO strings:
 | `ort`, `ortKm`, `land` | nearest place, distance to its centre in km (up to 2.5 km reads “in”, beyond “near”), country code when abroad |
 | `km` | distance from home |
 | `akku` | battery of the tracker in percent; mentioned below 20 |
+| `details` | optional: address of the detail file of this vehicle (relative to this file); with it, a tap on the line opens the trip window |
 
 A tracker that only reports while driving is silent for days when parked — that is normal, so the tile does not warn
 about an old `wann`, only about an old file.
+
+**Trip window:** with `details`, a tap on a vehicle opens its trips: newest first, grouped by day, with the stops in
+between and how long they were; a tap on a trip shows its route on the map, a tap on a stop shows where it was. Above
+the list: kilometres this week, this month and in the whole period, and the state of the tracker. Unlike the vehicles
+file this one **does contain coordinates** (the route), so keep it where only your own network can fetch it. The map
+pictures come from OpenStreetMap by default — the tablet then loads the pictures of the shown area from there. The
+setting “Vehicles: map for the trip window” takes `off` (no map, only the shape of the route on a plain background) or a
+tile server of your own (`https://…/{z}/{x}/{y}.png`). The file is fetched when the window opens, not on a timer.
+
+```json
+{
+  "stand": "2026-12-08T16:07:38+01:00",
+  "tage": 30,
+  "summen": { "woche": 42.3, "monat": 193.3, "tage": 478.4, "fahrten": 23 },
+  "tracker": { "wann": "2026-12-08T16:07:01+01:00", "akku": 100, "spannung": 4.21, "empfang": -85, "satelliten": 9 },
+  "position": [47.68, 9.97],
+  "fahrten": [
+    { "ab": "2026-12-08T15:53:10+01:00", "an": "2026-12-08T16:07:01+01:00", "laeuft": true,
+      "von": { "zuhause": true }, "nach": { "zuhause": false, "ort": "Lakeside", "ortKm": 3.4 },
+      "km": 12.1, "kmhMax": 88, "kmhSchnitt": 54, "route": [[47.62, 10.05], [47.65, 10.01], [47.68, 9.97]] }
+  ]
+}
+```
+
+| Field | Value |
+|---|---|
+| `tage` | how far back the trips go, in days (for the headings; default 30) |
+| `summen` | km this week (`woche`), this month (`monat`), in the whole period (`tage`), and the number of trips (`fahrten`) |
+| `tracker` | last position (`wann`), battery in percent (`akku`) and volts (`spannung`), mobile signal in dBm (`empfang`), satellites |
+| `position` | where the vehicle is now, `[latitude, longitude]` — shown when there is no trip |
+| `fahrten` | the trips, any order: start and end time (`ab`, `an`), `laeuft` while still driving, start and end place (`von`, `nach`, same fields as the vehicle: `zuhause`, `ort`, `ortKm`, `land`), `km`, top and average speed, `route` as `[latitude, longitude]` pairs |
+| `ohneAnfang` | in a trip: the tracker woke only on the way, the first this-many km are a straight line; drawn dashed |
+
+The stops are not in the file: the window puts them between the trips (from one arrival to the next departure), and the
+one on top is where the vehicle stands now.
 
 ## Inside a kiosk app or a wall frame
 
@@ -204,6 +240,11 @@ energy arrive live over the socket; the other tiles ask every 5 seconds (or 90 s
 	### **WORK IN PROGRESS**
 -->
 
+### 0.5.3 (2026-12-15)
+- Vehicles: tap a vehicle for its trips of the last weeks — route on a map (OpenStreetMap, or `off`, or a tile server of
+  your own), times, distances, top and average speed, the stops in between, km this week and month, and the tracker
+  (battery, signal, last report); format of the detail file in the README
+
 ### 0.5.2 (2026-12-09)
 - New theme “From the kiosk app (room light)”: a kiosk app around the page reports the room light
   (`data-room-light="dim"` or `"bright"` on `<html>`) and the page turns dark or light accordingly; without such an app
@@ -215,7 +256,7 @@ energy arrive live over the socket; the other tiles ask every 5 seconds (or 90 s
 ### 0.5.0 (2026-12-08)
 - Kitchen timers: the running timers of your Echo devices (alexa2 adapter) with a large countdown; the tile appears
   only while a timer runs and sits at the top of the right column
-- Vehicles: says in words where your vehicles are, from a JSON file of a script of your own (no coordinates needed)
+- Vehicles: says in words where your vehicles are, from a JSON file of a script of your own (no coordinates needed); a tap opens the trips with the route on a map
 - Weather and fuel prices use the reader's number format (3,3° and 2,01 € in German); the rain total of a day is
   rounded (it could read 8.409999999999998 mm)
 

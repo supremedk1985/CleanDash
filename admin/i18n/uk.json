@@ -101,5 +101,7 @@
   "Vehicles: JSON file of a script of your own": "Транспорт: JSON-файл власного скрипту",
   "Says where the vehicles are, in words (format: see README), e.g. http://192.168.1.10/vehicles.json": "Повідомляє словами, де перебувають транспортні засоби (формат: див. README), наприклад http://192.168.1.10/vehicles.json",
   "Kitchen timers (alexa2 adapter): pick every Echo device whose timers the dashboard should show. The tile appears only while a timer runs.": "Кухонні таймери (адаптер alexa2): виберіть кожен пристрій Echo, таймери якого має показувати панель. Плитка з'являється лише поки працює таймер.",
-  "Echo device": "Пристрій Echo"
+  "Echo device": "Пристрій Echo",
+  "Vehicles: map for the trip window": "Транспорт: мапа у вікні поїздок",
+  "Empty = OpenStreetMap (the tablet loads map pictures from there). \"off\" = no map, only the shape of the route. Or your own tile server with {z} {x} {y}": "Порожньо = OpenStreetMap (планшет завантажує звідти зображення мапи). \"off\" = без мапи, лише форма маршруту. Або власний сервер тайлів з {z} {x} {y}"
 }

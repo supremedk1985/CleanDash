@@ -801,6 +801,16 @@
           "lg": 6,
           "xl": 6
         },
+        "vehiclesMapTiles": {
+          "type": "text",
+          "label": "Vehicles: map for the trip window",
+          "xs": 12,
+          "md": 6,
+          "help": "Empty = OpenStreetMap (the tablet loads map pictures from there). \"off\" = no map, only the shape of the route. Or your own tile server with {z} {x} {y}",
+          "sm": 12,
+          "lg": 6,
+          "xl": 6
+        },
         "timersHint": {
           "type": "staticText",
           "newLine": true,

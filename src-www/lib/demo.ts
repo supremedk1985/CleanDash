@@ -5,16 +5,58 @@ import type { RawConfig } from "./config";
 
 const d = (s: string) => `0_userdata.0.demo.${s}`;
 
+const json = (x: unknown) => "data:application/json," + encodeURIComponent(JSON.stringify(x));
+
+/** An invented road between two invented places (somewhere in the Alpine foothills), for the trip window of the demo. */
+function demoRoute(from: [number, number], to: [number, number], bend: number): [number, number][] {
+  const out: [number, number][] = [];
+  for (let i = 0; i <= 24; i++) {
+    const f = i / 24;
+    const lat = from[0] + (to[0] - from[0]) * f + Math.sin(f * Math.PI) * bend;
+    const lon = from[1] + (to[1] - from[1]) * f + Math.sin(f * Math.PI * 3) * bend * 0.3;
+    out.push([Math.round(lat * 1e5) / 1e5, Math.round(lon * 1e5) / 1e5]);
+  }
+  return out;
+}
+
+/** The detail file of a demo vehicle: one trip running now (car) or a weekend trip a while ago (camper). */
+function demoDetails(german: boolean, car: boolean): string {
+  const ago = (ms: number) => new Date(Date.now() - ms).toISOString();
+  const H = 3_600_000;
+  const home: [number, number] = [47.62, 10.05], lake: [number, number] = [47.71, 9.93], hill: [number, number] = [47.55, 10.21];
+  const lakeName = german ? "Seedorf" : "Lakeside", hillName = german ? "Bergheim" : "Hilltown";
+  const trips = car
+    ? [
+      { ab: ago(14 * 60_000), an: ago(40_000), von: { zuhause: true }, nach: { zuhause: false, ort: lakeName, ortKm: 3.4 }, km: 12.1, kmhMax: 88, kmhSchnitt: 54, laeuft: true, route: demoRoute(home, [47.68, 9.97], 0.01) },
+      { ab: ago(20 * H), an: ago(19.6 * H), von: { zuhause: false, ort: hillName, ortKm: 0.6 }, nach: { zuhause: true }, km: 19.8, kmhMax: 97, kmhSchnitt: 51, route: demoRoute(hill, home, -0.012) },
+      { ab: ago(23 * H), an: ago(22.6 * H), von: { zuhause: true }, nach: { zuhause: false, ort: hillName, ortKm: 0.6 }, km: 19.6, kmhMax: 101, kmhSchnitt: 52, route: demoRoute(home, hill, 0.012) },
+      { ab: ago(50 * H), an: ago(49.7 * H), von: { zuhause: false, ort: lakeName, ortKm: 0.3 }, nach: { zuhause: true }, km: 15.2, kmhMax: 79, kmhSchnitt: 49, route: demoRoute(lake, home, 0.008) },
+      { ab: ago(53 * H), an: ago(52.7 * H), von: { zuhause: true }, nach: { zuhause: false, ort: lakeName, ortKm: 0.3 }, km: 15.0, kmhMax: 82, kmhSchnitt: 50, route: demoRoute(home, lake, -0.008) },
+    ]
+    : [
+      { ab: ago(27 * H), an: ago(26 * H), von: { zuhause: false, ort: lakeName, ortKm: 0.9 }, nach: { zuhause: true }, km: 41.5, kmhMax: 96, kmhSchnitt: 42, route: demoRoute(lake, home, 0.03) },
+      { ab: ago(75 * H), an: ago(74 * H), von: { zuhause: true }, nach: { zuhause: false, ort: lakeName, ortKm: 0.9 }, km: 40.9, kmhMax: 94, kmhSchnitt: 41, route: demoRoute(home, lake, -0.03) },
+    ];
+  const km = trips.reduce((s, x) => s + x.km, 0);
+  return json({
+    stand: ago(0), name: car ? "Car" : "Camper", tage: 30,
+    summen: { woche: Math.round(km * 10) / 10, monat: Math.round(km * 10) / 10 + 120, tage: Math.round(km * 10) / 10 + 310, fahrten: trips.length + 9 },
+    tracker: { wann: ago(car ? 40_000 : 20 * 60_000), online: true, akku: car ? 100 : 64, spannung: car ? 4.21 : 3.86, empfang: car ? -71 : -88, satelliten: car ? 11 : 8, genauigkeit: 5 },
+    position: car ? [47.68, 9.97] : home,
+    fahrten: trips,
+  });
+}
+
 /** A data: address instead of a file, so the demo needs no server (the format is the one in the README). */
 function demoVehicles(german: boolean): string {
   const ago = (ms: number) => new Date(Date.now() - ms).toISOString();
-  return "data:application/json," + encodeURIComponent(JSON.stringify({
+  return json({
     stand: ago(0),
     fahrzeuge: [
-      { name: german ? "Auto" : "Car", art: "auto", wann: ago(40_000), faehrt: true, kmh: 62, zuhause: false, ort: german ? "Seedorf" : "Lakeside", ortKm: 3.4, km: 12 },
-      { name: german ? "Wohnmobil" : "Camper", art: "wohnmobil", wann: ago(26 * 3_600_000), faehrt: false, seit: ago(26 * 3_600_000), zuhause: true },
+      { name: german ? "Auto" : "Car", art: "auto", wann: ago(40_000), faehrt: true, kmh: 62, zuhause: false, ort: german ? "Seedorf" : "Lakeside", ortKm: 3.4, km: 12, details: demoDetails(german, true) },
+      { name: german ? "Wohnmobil" : "Camper", art: "wohnmobil", wann: ago(26 * 3_600_000), faehrt: false, seit: ago(26 * 3_600_000), zuhause: true, details: demoDetails(german, false) },
     ],
-  }));
+  });
 }
 
 export const DEMO_CONFIG: RawConfig = {

@@ -101,5 +101,7 @@
   "Vehicles: JSON file of a script of your own": "车辆：自编脚本生成的 JSON 文件",
   "Says where the vehicles are, in words (format: see README), e.g. http://192.168.1.10/vehicles.json": "用文字说明车辆的位置（格式见 README），例如 http://192.168.1.10/vehicles.json",
   "Kitchen timers (alexa2 adapter): pick every Echo device whose timers the dashboard should show. The tile appears only while a timer runs.": "厨房计时器（alexa2 适配器）：选择需要在仪表板上显示计时器的每台 Echo 设备。只有在计时器运行时才显示此磁贴。",
-  "Echo device": "Echo 设备"
+  "Echo device": "Echo 设备",
+  "Vehicles: map for the trip window": "车辆：行程窗口中的地图",
+  "Empty = OpenStreetMap (the tablet loads map pictures from there). \"off\" = no map, only the shape of the route. Or your own tile server with {z} {x} {y}": "留空 = OpenStreetMap（平板从那里加载地图图片）。\"off\" = 不显示地图，只显示路线形状。或填写带 {z} {x} {y} 的自有瓦片服务器"
 }

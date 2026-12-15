@@ -101,5 +101,7 @@
   "Vehicles: JSON file of a script of your own": "Pojazdy: plik JSON własnego skryptu",
   "Says where the vehicles are, in words (format: see README), e.g. http://192.168.1.10/vehicles.json": "Podaje słownie, gdzie są pojazdy (format: patrz README), np. http://192.168.1.10/vehicles.json",
   "Kitchen timers (alexa2 adapter): pick every Echo device whose timers the dashboard should show. The tile appears only while a timer runs.": "Minutniki kuchenne (adapter alexa2): wybierz każde urządzenie Echo, którego minutniki ma pokazywać panel. Kafelek pojawia się tylko wtedy, gdy działa minutnik.",
-  "Echo device": "Urządzenie Echo"
+  "Echo device": "Urządzenie Echo",
+  "Vehicles: map for the trip window": "Pojazdy: mapa w oknie przejazdów",
+  "Empty = OpenStreetMap (the tablet loads map pictures from there). \"off\" = no map, only the shape of the route. Or your own tile server with {z} {x} {y}": "Puste = OpenStreetMap (tablet pobiera stamtąd obrazy mapy). \"off\" = bez mapy, tylko kształt trasy. Albo własny serwer kafelków z {z} {x} {y}"
 }

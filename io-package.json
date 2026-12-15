@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "cleandash",
-    "version": "0.5.2",
+    "version": "0.5.3",
     "news": {
+      "0.5.3": {
+        "en": "Vehicles: tap a vehicle for its trips of the last weeks with the route on a map, times, distances, speeds, the stops in between, km this week and month, and the tracker. Map from OpenStreetMap, switchable off.",
+        "de": "Fahrzeuge: Ein Tipp auf ein Fahrzeug zeigt seine Fahrten der letzten Wochen mit der Route auf einer Karte, Zeiten, Strecken, Geschwindigkeiten, den Standzeiten dazwischen, den Kilometern dieser Woche und dieses Monats und dem Tracker. Karte von OpenStreetMap, abschaltbar.",
+        "ru": "Транспорт: нажатие на транспорт показывает его поездки за последние недели с маршрутом на карте, временем, расстоянием, скоростью, стоянками между ними, километрами за неделю и месяц и состоянием трекера. Карта OpenStreetMap, можно отключить.",
+        "pt": "Veículos: um toque num veículo mostra as viagens das últimas semanas com o percurso num mapa, horários, distâncias, velocidades, as paragens entre elas, os km da semana e do mês e o rastreador. Mapa do OpenStreetMap, pode ser desligado.",
+        "nl": "Voertuigen: tik op een voertuig voor zijn ritten van de afgelopen weken met de route op een kaart, tijden, afstanden, snelheden, de stops ertussen, km deze week en maand en de tracker. Kaart van OpenStreetMap, uit te schakelen.",
+        "fr": "Véhicules : un appui sur un véhicule montre ses trajets des dernières semaines avec l’itinéraire sur une carte, les heures, distances, vitesses, les arrêts entre eux, les km de la semaine et du mois et le traceur. Carte OpenStreetMap, désactivable.",
+        "it": "Veicoli: un tocco su un veicolo mostra i viaggi delle ultime settimane con il percorso su una mappa, orari, distanze, velocità, le soste intermedie, i km della settimana e del mese e il tracker. Mappa di OpenStreetMap, disattivabile.",
+        "es": "Vehículos: al tocar un vehículo se ven sus trayectos de las últimas semanas con la ruta en un mapa, horas, distancias, velocidades, las paradas intermedias, los km de la semana y del mes y el rastreador. Mapa de OpenStreetMap, desactivable.",
+        "pl": "Pojazdy: dotknięcie pojazdu pokazuje jego przejazdy z ostatnich tygodni z trasą na mapie, czasy, odległości, prędkości, postoje pomiędzy, km w tym tygodniu i miesiącu oraz lokalizator. Mapa OpenStreetMap, można wyłączyć.",
+        "uk": "Транспорт: дотик до транспорту показує його поїздки за останні тижні з маршрутом на мапі, часом, відстанями, швидкостями, стоянками між ними, кілометрами за тиждень і місяць та станом трекера. Мапа OpenStreetMap, можна вимкнути.",
+        "zh-cn": "车辆：点按车辆可查看最近几周的行程，包括地图上的路线、时间、距离、速度、中间的停留、本周和本月的公里数以及追踪器状态。地图来自 OpenStreetMap，可关闭。"
+      },
       "0.5.2": {
         "en": "New theme “From the kiosk app (room light)”: a kiosk app around the page reports the room light (`data-room-light` on <html>) and the page turns dark or light. Automatic stays as it was.",
         "de": "Neues Aussehen „Von der Kiosk-App (Raumlicht)“: Eine Kiosk-App um die Seite meldet das Raumlicht (`data-room-light` am <html>), und die Seite wird dunkel oder hell. „Automatisch“ bleibt, wie es war.",
@@ -237,6 +250,7 @@
     "callLabel": "",
     "timerDevices": [],
     "vehiclesUrl": "",
+    "vehiclesMapTiles": "",
     "paperlessCount": "",
     "speedtestUrl": "",
     "aufgabenUrl": "",

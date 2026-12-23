@@ -233,6 +233,15 @@ const de = {
   stateOpen: "offen",
   stateTilted: "gekippt",
   noticeUnreachable: "Nicht erreichbar: {lamps}",
+  loading: "lädt …",
+  trashWindow: "Abfuhrkalender",
+  trashShowAll: "Alle Abfuhrtermine zeigen",
+  trashAfter: "dann {date}",
+  trashUntil: "Antippen einer Tonne zeigt nur ihre Tage. Letzter bekannter Termin: {date}",
+  trashOnlyNext: "Bekannt ist nur der nächste Termin je Tonne.",
+  trashNoDate: "kein Termin bekannt",
+  trashNone: "Keine Abfuhrtermine gefunden.",
+  trashError: "Die Abfuhrtermine lassen sich gerade nicht abrufen.",
 };
 
 const en: typeof de = {
@@ -464,6 +473,15 @@ const en: typeof de = {
   stateOpen: "open",
   stateTilted: "tilted",
   noticeUnreachable: "Not reachable: {lamps}",
+  loading: "loading …",
+  trashWindow: "Collection calendar",
+  trashShowAll: "Show all collection dates",
+  trashAfter: "then {date}",
+  trashUntil: "Tap a bin to see only its days. Last known date: {date}",
+  trashOnlyNext: "Only the next date of each bin is known.",
+  trashNoDate: "no date known",
+  trashNone: "No collection dates found.",
+  trashError: "The collection dates cannot be read right now.",
 };
 
 export type Key = keyof typeof de;
@@ -504,6 +522,19 @@ export function clock(d: Date): string {
 
 export function weekday(d: Date): string {
   return d.toLocaleDateString(lang.value === "de" ? "de-DE" : "en-GB", { weekday: "short" });
+}
+
+/** "Do, 24.12." / "Thu 24/12"; "month" writes the month out, for the first day of one: "1. Jan" / "1 Jan". */
+export function shortDate(d: Date, style: "weekday" | "month" = "weekday"): string {
+  const loc = lang.value === "de" ? "de-DE" : "en-GB";
+  // some engines put a dot behind the short names ("Do.", "Jan."), some do not: always without it
+  if (style === "month") return d.toLocaleDateString(loc, { day: "numeric", month: "short" }).replace(/([^\d])\.$/, "$1");
+  return d.toLocaleDateString(loc, { weekday: "short", day: "2-digit", month: "2-digit" }).replace(/^(\D+?)\.,/, "$1,");
+}
+
+/** The short names of the weekdays, Monday first. */
+export function weekdays(): string[] {
+  return Array.from({ length: 7 }, (_, i) => weekday(new Date(2024, 0, 1 + i)).replace(/\.$/, ""));
 }
 
 export function whenDays(n: number): string {

@@ -144,9 +144,23 @@ function demoWeather(): Record<string, unknown> {
   return v;
 }
 
+const bin = (name: string, color: string) => ({ name, match: name, exactmatch: true, color });
 export const DEMO_NATIVE: Record<string, unknown> = {
-  "system.adapter.trashschedule.0": { trashtypes: [{ name: "Recycling", color: "#d6b51e" }, { name: "Paper", color: "#2f6fd6" }, { name: "Residual", color: "#5b5b5b" }] },
+  "system.adapter.trashschedule.0": {
+    source: "ical", ical: "ical.0", skipsamedayathour: 18,
+    trashtypes: [bin("Recycling", "#d6b51e"), bin("Paper", "#2f6fd6"), bin("Residual", "#5b5b5b"), bin("Organic", "#3f9b4b")],
+  },
 };
+
+/** The event table of a waste calendar as the ical adapter writes it: whole days, `_date` = local midnight. */
+function demoBins(): string {
+  const now = new Date();
+  const on = (days: number, event: string) => ({ event, _date: new Date(now.getFullYear(), now.getMonth(), now.getDate() + days).toISOString(), _allDay: true });
+  return JSON.stringify([
+    on(1, "Recycling"), on(6, "Paper"), on(6, "Residual"), on(8, "Organic"), on(15, "Recycling"), on(20, "Residual"), on(22, "Organic"),
+    on(29, "Recycling"), on(34, "Paper"), on(34, "Residual"), on(36, "Organic"), on(3, "Something else in the same calendar"),
+  ]);
+}
 
 /** Eckwerte des erfundenen Demo-Kamins (siehe demoKaminTemp). */
 export const DEMO_STOVE = { aus: 20, peak: 236, schwelle: 168 };
@@ -157,6 +171,7 @@ export const DEMO_VALUES: Record<string, unknown> = {
   [d("e.saved")]: 412.5, [d("e.total")]: 1840.2, [d("e.solarToday")]: 6.4, [d("e.homeToday")]: 7.9, [d("e.gridToday")]: 2.1,
   "trashschedule.0.next.daysLeft": 1, "trashschedule.0.next.types": "Recycling",
   "trashschedule.0.nextAfter.daysLeft": 6, "trashschedule.0.nextAfter.types": "Paper, Residual",
+  "ical.0.data.table": demoBins(),
   "homeconnect.0.DEMO.status.BSH_Common_Status_OperationState": "BSH.Common.EnumType.OperationState.Run",
   "homeconnect.0.DEMO.programs.active.options.BSH_Common_Option_ProgramProgress": 62,
   "homeconnect.0.DEMO.programs.active.options.BSH_Common_Option_RemainingProgramTime": 2820,

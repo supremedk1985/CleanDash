@@ -165,6 +165,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid color-mix(in srgb
 .overlay { position: fixed; inset: 0; z-index: 10; background: var(--overlay); display: flex; align-items: center; justify-content: center; padding: 16px; }
 .dialog { background: var(--card); color: var(--text); border-radius: 18px; width: min(34rem, 100%); max-height: calc(100vh - 32px); overflow: auto; padding: 20px; display: grid; gap: 18px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); }
 .dialog.small { width: min(24rem, 100%); gap: 12px; }
+.dialog:focus { outline: none; }   /* takes the focus for the Escape key, nothing to show */
 .dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .dialog-title { font-size: 1.25rem; font-weight: 600; text-wrap: balance; }
 .actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }

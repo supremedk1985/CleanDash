@@ -2,10 +2,12 @@
 /**
  * Bin ticker: the next collection as a large bin in its colour with the days left written on it (pulsing when it
  * is today or tomorrow), the one after as a smaller bin. Colours come from the trashschedule instance. The reminder
- * "collected tomorrow" is a notice at the top of the page (lib/notices.ts), not a dialog on the tile.
+ * "collected tomorrow" is a notice at the top of the page (lib/notices.ts), not a dialog on the tile. A tap opens all
+ * dates of the coming weeks (TrashDialog).
  */
-import { computed } from "vue";
+import { computed, ref } from "vue";
 import Tile from "./ui/Tile.vue";
+import TrashDialog from "./TrashDialog.vue";
 import { config, trashColorMap, values } from "../lib/store";
 import { trashIds } from "../lib/config";
 import { pickup } from "../lib/tiles";
@@ -16,12 +18,17 @@ const next = computed(() => pickup(values[ids.value[0]], values[ids.value[1]]));
 const after = computed(() => pickup(values[ids.value[2]], values[ids.value[3]]));
 const color = (types: string[] | undefined) => (types?.length ? trashColorMap.value[types[0]] : undefined) ?? "#9ca3af";
 
+const open = ref(false);
+
 const label = (days: number) =>
   days <= 0 ? { big: t("today").toUpperCase(), small: "" } : days === 1 ? { big: t("tomorrow").toUpperCase(), small: "" } : { big: String(days), small: t("days") };
 </script>
 
 <template>
-  <Tile :title="t('binTicker')" data-test="trash">
+  <div>
+  <Tile :title="t('binTicker')" data-test="trash" class="cursor-pointer" role="button" tabindex="0" :aria-label="t('trashShowAll')"
+    @click="open = true" @keydown.enter="open = true" @keydown.space.prevent="open = true">
+    <template #action><i class="mdi mdi-calendar-month-outline text-2xl" style="color: var(--brand)" aria-hidden="true"></i></template>
     <div class="w-full grid grid-cols-[4fr_3fr] gap-3 p-1 sm:gap-4 sm:p-2 items-end">
       <div v-for="(p, i) in [next, after]" :key="i" class="relative" :title="p?.types.join(', ')">
         <svg viewBox="0 0 152 157" class="w-full h-full" :class="{ 'animate-pulse': i === 0 && p && p.daysLeft <= 1 }" role="img"
@@ -42,4 +49,6 @@ const label = (days: number) =>
     </div>
     <div v-if="next" class="text-center text-sm muted">{{ next.types.join(", ") }}<template v-if="after"> · {{ t("then") }} {{ after.types.join(", ") }}</template></div>
   </Tile>
+  <TrashDialog v-model:visible="open" />
+  </div>
 </template>

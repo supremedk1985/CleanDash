@@ -23,7 +23,7 @@ devices, instances and addresses all come from the settings.
 | **Rooms by floor** | any datapoints | Temperature, setpoint, humidity, heating, window, shutters, the room's lights with one switch. Tap a room for every lamp with dimmer, shutters with slider, setpoint in 0.5 ° steps. Lamps made of several devices switch together |
 | **Energy** | any datapoints | Solar, battery, house, grid as rings in traffic-light colours, today's totals, money saved. Optional history (day/week/month/year) from files, see [docs/energy-history.md](docs/energy-history.md) |
 | **Weather** | openweathermap adapter (+ optional Open-Meteo) | Today, tomorrow, the day after, a rain and temperature timeline per hour, details for the week |
-| **Waste collection** | trashschedule adapter | The next two bins in the colours set up there |
+| **Waste collection** | trashschedule adapter | The next two bins in the colours set up there; tap for a calendar of all collections of the coming weeks (as far ahead as the ical adapter behind it looks) |
 | **Dishwasher** | homeconnect adapter | Time left, end time, progress |
 | **Shopping lists** | bring adapter | Tap an item to take it off, add items with suggestions |
 | **Robot mower** | navimow adapter | Map with dock and live position, start, pause, resume, send home |
@@ -239,6 +239,11 @@ energy arrive live over the socket; the other tiles ask every 5 seconds (or 90 s
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+
+### **WORK IN PROGRESS**
+- Waste collection: a tap opens a calendar with every collection of the coming weeks and, per bin, the next two dates; a
+  tap on a bin shows only its days
+- Escape closes every window (it did so only after a click inside the window)
 
 ### 0.5.3 (2026-12-15)
 - Vehicles: tap a vehicle for its trips of the last weeks — route on a map (OpenStreetMap, or `off`, or a tile server of

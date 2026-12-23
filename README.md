@@ -28,7 +28,7 @@ devices, instances and addresses all come from the settings.
 | **Shopping lists** | bring adapter | Tap an item to take it off, add items with suggestions |
 | **Robot mower** | navimow adapter | Map with dock and live position, start, pause, resume, send home |
 | **Robot vacuum** | roborock adapter | State, battery, area, station (water tanks, dust bag, filter), start and dock |
-| **3D printer** | octoprint adapter | Progress, time left, temperatures, optional webcam picture |
+| **3D printer** | octoprint adapter | Camera picture (optional), job, progress, time left and the time it will be done; afterwards since when it is done and whether it has cooled down. Tap for the large picture, the times and the temperatures of nozzle and bed against their targets |
 | **Fuel prices** | tankerkoenig adapter | The cheapest E10 and diesel with the last change and today's low; tap for all your stations: price, opening hours, where the price stands between today's low and high, and what 50 litres cost now and at the low. The course over a week or four and the hour that is usually cheapest need the history adapter logging `stations.<n>.<fuel>.feed` |
 | **Dehumidifier** | sonoff adapter (Tasmota plug) | On/off, power, energy today; the 24-hour and 7-day history needs the history adapter logging `POWER` and `ENERGY_Power` |
 | **Kitchen timers** | alexa2 adapter | Every running timer of the Echo devices you pick, with a countdown large enough to read from across the room, its name and the time it ends — the tile appears only while a timer runs. Display only: timers are set and stopped by voice |
@@ -249,6 +249,9 @@ energy arrive live over the socket; the other tiles ask every 5 seconds (or 90 s
   words of their own instead of “off / no status”
 - Fuel prices: today's low with its time on the tile; a tap opens all stations with today's range, opening hours and the
   price of a tank, and — once the history adapter records the prices — their course and the usually cheapest hour
+- 3D printer: the time a print will be done; after it since when it is done and whether nozzle and bed have cooled down;
+  paused, fault and “no connection to the printer” in words; a tap opens the large camera picture with times and
+  temperatures
 - Energy, dehumidifier and fireplace history: when switching quickly between periods, the slower answer to the earlier
   choice no longer replaces the later one, nor does its error; the dehumidifier chart uses the dark colours in the dark theme
 - Escape closes every window (it did so only after a click inside the window)

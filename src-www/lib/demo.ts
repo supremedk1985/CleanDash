@@ -2,7 +2,7 @@
  * A made-up house for development, screenshots and the demo. No real device, no real home.
  */
 import type { RawConfig } from "./config";
-import { DEMO_FUEL_TIMES, demoFuel, demoTileHistory } from "./demoTiles";
+import { DEMO_CAMERA, DEMO_FUEL_TIMES, demoFuel, demoPrinter, demoTileHistory } from "./demoTiles";
 
 const d = (s: string) => `0_userdata.0.demo.${s}`;
 
@@ -70,6 +70,8 @@ export const DEMO_CONFIG: RawConfig = {
   trashInstance: "trashschedule.0",
   dishwasherDevice: "homeconnect.0.DEMO",
   fuelInstance: "tankerkoenig.0",
+  printerInstance: "octoprint.0",
+  printerWebcamUrl: DEMO_CAMERA,
   stovePrefix: d("stove"),
   timerDevices: [{ name: "Kitchen", device: "alexa2.0.Echo-Devices.DEMO" }],
   vehiclesUrl: demoVehicles(false),
@@ -200,6 +202,7 @@ export function demoTimes(id: string): [number, number] {
   return DEMO_TIMES[id] ?? DEMO_FUEL_TIMES[id] ?? [Date.now() - 3_600_000, Date.now() - 3_600_000];
 }
 const DEMO_TIMES: Record<string, [number, number]> = {
+  "octoprint.0.printjob.progress.printtimeLeft": [Date.now(), Date.now()],
   [`${DW}.programs.active.BSH_Common_Root_ActiveProgram`]: [Date.now() - 78 * 60_000, Date.now() - 78 * 60_000],
   [`${DW}.programs.active.options.BSH_Common_Option_RemainingProgramTime`]: [Date.now(), Date.now()],
   [`${DW}.status.BSH_Common_Status_OperationState`]: [Date.now() - 78 * 60_000, Date.now() - 78 * 60_000],
@@ -237,6 +240,7 @@ export const DEMO_VALUES: Record<string, unknown> = {
   [`${DW}.general.connected`]: true,
   ...demoPrograms(),
   ...demoFuel(),
+  ...demoPrinter(),
   "bring.0.demo-list.content": JSON.stringify([{ name: "Milk", specification: "2 litres" }, { name: "Bread" }, { name: "Apples" }, { name: "Coffee" }]),
   "bring.0.demo-list.recentContent": JSON.stringify([{ name: "Butter" }, { name: "Eggs" }, { name: "Cheese" }, { name: "Bananas" }]),
   [d("living.temp")]: 21.4, [d("living.set")]: 21, [d("living.hum")]: 46, [d("living.valve")]: 12, [d("living.window")]: false,

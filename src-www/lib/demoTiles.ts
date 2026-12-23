@@ -1,6 +1,6 @@
 /**
  * Made-up data for the tiles of the demo house that need more than a value or two (see demo.ts): three invented petrol
- * stations. No real device, station or place.
+ * stations and a 3D printer. No real device, station or place.
  */
 type History = [unknown, number][];
 const MINUTE = 60_000, HOUR = 60 * MINUTE;
@@ -65,6 +65,22 @@ function fuelHistory(id: string, from: number, to: number): History | null {
   const m = /^tankerkoenig\.0\.stations\.(\d)\.(e10|e5|diesel)\.feed$/.exec(id);
   return m && STATIONS[Number(m[1])] ? fuelChanges(Number(m[1]), m[2], from, to) : null;
 }
+
+// --- the 3D printer: a print that is two thirds done; the "camera" is a drawing -------------------------------------------
+const PRINTER = "octoprint.0";
+export function demoPrinter(): Record<string, unknown> {
+  const heat = (id: string, actual: number, target: number) => ({ [`${PRINTER}.tools.${id}.actualTemperature`]: actual, [`${PRINTER}.tools.${id}.targetTemperature`]: target });
+  return {
+    [`${PRINTER}.info.connection`]: true, [`${PRINTER}.printing`]: true, [`${PRINTER}.printer_status`]: "Printing",
+    [`${PRINTER}.printjob.file.name`]: "Flower_pot_with_saucer_PLA.gcode", [`${PRINTER}.printjob.progress.completion`]: 63,
+    [`${PRINTER}.printjob.progress.printtime`]: 4320, [`${PRINTER}.printjob.progress.printtimeLeft`]: 2520, ...heat("tool0", 214.7, 215), ...heat("bed", 60.2, 60),
+  };
+}
+export const DEMO_CAMERA = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 427">
+<rect width="640" height="427" fill="#26313a"/><rect y="330" width="640" height="97" fill="#1a2229"/>
+<path d="M120 60h26v300h-26zM494 60h26v300h-26z" fill="#4a5a66"/><path d="M110 44h420v26H110z" fill="#5b6d7a"/><path d="M130 150h380v14H130z" fill="#8a9aa6"/>
+<path d="M282 132h76v52h-76z" fill="#e8763a"/><path d="M306 184h28l-9 18h-10z" fill="#c9d2d8"/>
+<path d="M170 318h300v12H170z" fill="#c2a15a"/><path d="M262 318l-14-92h144l-14 92z" fill="#3aa17e"/><path d="M248 226h144v-8H248z" fill="#48bd95"/><path d="M320 202v16" stroke="#48bd95" stroke-width="3"/></svg>`);
 
 /** Recorded values of these tiles; null = not one of them. */
 export function demoTileHistory(id: string, from: number, to: number): History | null {

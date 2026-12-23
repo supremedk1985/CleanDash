@@ -35,7 +35,7 @@ import { luftentfeuchterFeature } from "./features/luftentfeuchter";
 import { navimowFeature } from "./features/navimow";
 import { paperlessFeature } from "./features/paperless";
 import { kaminFeature, kaminSichtbar } from "./features/kamin";
-import { printer3dFeature, printer_3d } from "./features/printer3d";
+import { printer3dFeature, printing } from "./features/printer3d";
 import { roborockFeature } from "./features/roborock";
 import { speedtestFeature } from "./features/speedtest";
 import { timersFeature, timersVisible } from "./features/timers";
@@ -67,9 +67,6 @@ onUnmounted(() => clearInterval(timer));
 watchEffect(() => showAttention(document.documentElement, attentionWords(notices.value.length, timersVisible.value)));
 
 const r = computed(() => rawConfig.value);
-/** A running print moves the printer up to second place in the middle column (as on the kitchen dashboard). */
-const printing = computed(() => printer_3d.value.printing && printer_3d.value.connected);
-
 /** Every tile with its default column, in default order; `on` says whether it is set up. */
 const tiles = computed(() => {
   const c = config.value;
@@ -103,6 +100,7 @@ const tiles = computed(() => {
 const byId = computed(() => Object.fromEntries(tiles.value.map((d) => [d.id, d])));
 const moving = computed(() => draft.value !== null);
 const shown = computed(() => arrange(tiles.value, draft.value ?? savedLayout.value,
+  // a running print moves the printer up to second place in the middle column (as on the kitchen dashboard)
   { moving: moving.value, raise: printing.value ? "printer" : undefined,
     top: [...(timersVisible.value ? ["timers"] : []), ...(kaminSichtbar.value ? ["stove"] : [])] }));
 

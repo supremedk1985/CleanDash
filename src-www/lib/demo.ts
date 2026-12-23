@@ -162,6 +162,56 @@ function demoBins(): string {
   ]);
 }
 
+// --- the dishwasher: a quick program that started a good hour ago, and an evening run on most days before
+const DW = "homeconnect.0.DEMO";
+/** key → English and German name, duration in seconds, the machine's estimate for power and water in percent */
+const DEMO_PROGRAMS: Record<string, [string, string, number, number, number]> = {
+  Eco50: ["Eco 50°", "Eco 50°", 16800, 45, 40], Auto2: ["Auto 45–65°", "Auto 45–65°", 9600, 60, 52],
+  Quick60: ["Quick 60°", "Schnell 60°", 7500, 74, 55], PreRinse: ["Pre-rinse", "Vorspülen", 900, 5, 20],
+};
+function demoPrograms(): Record<string, unknown> {
+  return Object.fromEntries(Object.entries(DEMO_PROGRAMS).flatMap(([key, [, , seconds, energy, water]]) => {
+    const p = `${DW}.programs.selected.options.${key}.BSH_Common_Option_`;
+    return [[`${p}RemainingProgramTime`, seconds], [`${p}EnergyForecast`, energy], [`${p}WaterForecast`, water]];
+  }));
+}
+/** Recorded operating states and programs of the demo dishwasher. */
+function demoDishwasher(id: string, from: number, to: number): [unknown, number][] | null {
+  const state = id === `${DW}.status.BSH_Common_Status_OperationState`;
+  if (!state && id !== `${DW}.programs.active.BSH_Common_Root_ActiveProgram`) return null;
+  const out: [unknown, number][] = [];
+  const today = new Date();
+  for (let back = 30; back >= 1; back--) {
+    if (back % 4 === 3) continue;
+    const start = new Date(today.getFullYear(), today.getMonth(), today.getDate() - back, back % 7 === 2 ? 13 : 20, (back * 17) % 50).getTime();
+    const key = back % 5 === 1 ? "Auto2" : back % 7 === 2 ? "Quick60" : "Eco50";
+    const end = start + DEMO_PROGRAMS[key][2] * 1000;
+    if (start < from || end > to) continue;
+    if (state) out.push(["BSH.Common.EnumType.OperationState.Run", start], ["BSH.Common.EnumType.OperationState.Finished", end], ["BSH.Common.EnumType.OperationState.Ready", end + 60_000]);
+    else out.push([`Dishcare.Dishwasher.Program.${key}`, start]);
+  }
+  return out;
+}
+
+/** When a value was last written and last changed, for those whose time says something ([ts, lc]). */
+export const DEMO_TIMES: Record<string, [number, number]> = {
+  [`${DW}.programs.active.BSH_Common_Root_ActiveProgram`]: [Date.now() - 78 * 60_000, Date.now() - 78 * 60_000],
+  [`${DW}.programs.active.options.BSH_Common_Option_RemainingProgramTime`]: [Date.now(), Date.now()],
+  [`${DW}.status.BSH_Common_Status_OperationState`]: [Date.now() - 78 * 60_000, Date.now() - 78 * 60_000],
+  [`${DW}.status.BSH_Common_Status_DoorState`]: [Date.now() - 80 * 60_000, Date.now() - 80 * 60_000],
+};
+
+/** The `common` part of a demo object: here only the program names of the dishwasher. */
+export function demoCommon(id: string, lang: string): unknown {
+  if (id !== `${DW}.programs.active.BSH_Common_Root_ActiveProgram`) return null;
+  return { states: Object.fromEntries(Object.entries(DEMO_PROGRAMS).map(([key, [en, de]]) => [`Dishcare.Dishwasher.Program.${key}`, lang === "de" ? de : en])) };
+}
+
+/** Recorded values made up for the demo; null = nothing special for this datapoint. */
+export function demoHistory(id: string, from: number, to: number): [unknown, number][] | null {
+  return demoKaminReihe(id, from, to) ?? demoDishwasher(id, from, to);
+}
+
 /** Eckwerte des erfundenen Demo-Kamins (siehe demoKaminTemp). */
 export const DEMO_STOVE = { aus: 20, peak: 236, schwelle: 168 };
 
@@ -172,10 +222,15 @@ export const DEMO_VALUES: Record<string, unknown> = {
   "trashschedule.0.next.daysLeft": 1, "trashschedule.0.next.types": "Recycling",
   "trashschedule.0.nextAfter.daysLeft": 6, "trashschedule.0.nextAfter.types": "Paper, Residual",
   "ical.0.data.table": demoBins(),
-  "homeconnect.0.DEMO.status.BSH_Common_Status_OperationState": "BSH.Common.EnumType.OperationState.Run",
-  "homeconnect.0.DEMO.programs.active.options.BSH_Common_Option_ProgramProgress": 62,
-  "homeconnect.0.DEMO.programs.active.options.BSH_Common_Option_RemainingProgramTime": 2820,
-  "homeconnect.0.DEMO.general.connected": true,
+  [`${DW}.status.BSH_Common_Status_OperationState`]: "BSH.Common.EnumType.OperationState.Run",
+  [`${DW}.status.BSH_Common_Status_DoorState`]: "BSH.Common.EnumType.DoorState.Closed",
+  [`${DW}.programs.active.BSH_Common_Root_ActiveProgram`]: "Dishcare.Dishwasher.Program.Quick60",
+  [`${DW}.programs.active.options.BSH_Common_Option_ProgramProgress`]: 62,
+  [`${DW}.programs.active.options.BSH_Common_Option_RemainingProgramTime`]: 2820,
+  [`${DW}.events.Dishcare_Dishwasher_Event_SaltNearlyEmpty`]: "BSH.Common.EnumType.EventPresentState.Off",
+  [`${DW}.events.Dishcare_Dishwasher_Event_RinseAidNearlyEmpty`]: "BSH.Common.EnumType.EventPresentState.Present",
+  [`${DW}.general.connected`]: true,
+  ...demoPrograms(),
   "bring.0.demo-list.content": JSON.stringify([{ name: "Milk", specification: "2 litres" }, { name: "Bread" }, { name: "Apples" }, { name: "Coffee" }]),
   "bring.0.demo-list.recentContent": JSON.stringify([{ name: "Butter" }, { name: "Eggs" }, { name: "Cheese" }, { name: "Bananas" }]),
   [d("living.temp")]: 21.4, [d("living.set")]: 21, [d("living.hum")]: 46, [d("living.valve")]: 12, [d("living.window")]: false,

@@ -7,7 +7,10 @@
  */
 import { connected as backendErreichbar, getSource, lastContact as letzterKontakt } from "../lib/store";
 
+import type { StateInfo } from "../lib/source";
+
 export { backendErreichbar, letzterKontakt };
+export type { StateInfo };
 
 export async function fetchState<T = any>(stateId: string): Promise<T> {
   const v = (await getSource().read([stateId]))[stateId];
@@ -21,6 +24,11 @@ export async function fetchBulk(stateIds: string[]): Promise<Record<string, unkn
   const out: Record<string, unknown> = {};
   for (const [k, v] of Object.entries(all)) if (v !== null && v !== undefined) out[k] = v;
   return out;
+}
+
+/** Several datapoints with the times of their last write and last change; null for missing ones. */
+export async function fetchStates(stateIds: string[]): Promise<Record<string, StateInfo | null>> {
+  return stateIds.length ? getSource().readStates(stateIds) : {};
 }
 
 export async function setState(stateId: string, value: string | number | boolean): Promise<boolean> {

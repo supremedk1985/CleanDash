@@ -24,7 +24,7 @@ devices, instances and addresses all come from the settings.
 | **Energy** | any datapoints | Solar, battery, house, grid as rings in traffic-light colours, today's totals, money saved. Optional history (day/week/month/year) from files, see [docs/energy-history.md](docs/energy-history.md) |
 | **Weather** | openweathermap adapter (+ optional Open-Meteo) | Today, tomorrow, the day after, a rain and temperature timeline per hour, details for the week |
 | **Waste collection** | trashschedule adapter | The next two bins in the colours set up there; tap for a calendar of all collections of the coming weeks (as far ahead as the ical adapter behind it looks) |
-| **Dishwasher** | homeconnect adapter | Time left, end time, progress |
+| **Dishwasher** | homeconnect adapter | Program, time left, end time, progress; afterwards “dishes are clean” until the door is opened; low salt or rinse aid. Tap for the last run, the door, and the programs compared: how long each takes and when it would be done if started now. The runs of the last 30 days need the history adapter logging `status.BSH_Common_Status_OperationState` and `programs.active.BSH_Common_Root_ActiveProgram` |
 | **Shopping lists** | bring adapter | Tap an item to take it off, add items with suggestions |
 | **Robot mower** | navimow adapter | Map with dock and live position, start, pause, resume, send home |
 | **Robot vacuum** | roborock adapter | State, battery, area, station (water tanks, dust bag, filter), start and dock |
@@ -243,6 +243,10 @@ energy arrive live over the socket; the other tiles ask every 5 seconds (or 90 s
 ### **WORK IN PROGRESS**
 - Waste collection: a tap opens a calendar with every collection of the coming weeks and, per bin, the next two dates; a
   tap on a bin shows only its days
+- Dishwasher: “dishes are clean, not unloaded yet” after a run until the door is opened (the machine itself only says
+  “ready” by then), the running program, low salt and rinse aid; a tap opens the last run, the door, the programs
+  compared with the time each would be done, and the recorded runs. Finished, paused, fault and delayed start now have
+  words of their own instead of “off / no status”
 - Escape closes every window (it did so only after a click inside the window)
 
 ### 0.5.3 (2026-12-15)

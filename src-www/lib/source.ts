@@ -4,13 +4,16 @@
  */
 import { Connection } from "@iobroker/socket-client";
 import type { RawConfig } from "./config";
-import { DEMO_NATIVE, DEMO_VALUES, demoConfig, demoKaminReihe } from "./demo";
+import { DEMO_NATIVE, DEMO_TIMES, DEMO_VALUES, demoCommon, demoConfig, demoHistory } from "./demo";
 
 export interface SystemInfo {
   language?: string;
   latitude?: number;
   longitude?: number;
 }
+
+/** A value with the times of its last write (`ts`) and its last change (`lc`), in ms. */
+export interface StateInfo { val: unknown; ts: number; lc: number }
 
 export interface Source {
   readonly demo: boolean;
@@ -23,8 +26,12 @@ export interface Source {
   history(ids: string[], from: number, to: number, step?: number): Promise<Record<string, [unknown, number][]>>;
   /** One-off read of several states (value or null each). */
   read(ids: string[]): Promise<Record<string, unknown>>;
+  /** Like read(), with the times; null for a state that does not exist or was never written. */
+  readStates(ids: string[]): Promise<Record<string, StateInfo | null>>;
   /** The native part of an object, e.g. the settings of another adapter instance. */
   readNative(id: string): Promise<unknown>;
+  /** The common part of an object, e.g. the names a state gives its values (`states`). */
+  readCommon(id: string): Promise<unknown>;
   onConnection(handler: (connected: boolean) => void): void;
   /** State that holds the "done" marks of the notices for all dashboards of this instance (none in the demo). */
   readonly doneId?: string;
@@ -111,10 +118,28 @@ export class IoBrokerSource implements Source {
     return out;
   }
 
+  async readStates(ids: string[]): Promise<Record<string, StateInfo | null>> {
+    if (!ids.length) return {};
+    await this.ready;
+    const states = await this.conn.getStates(ids);
+    const out: Record<string, StateInfo | null> = {};
+    for (const id of ids) {
+      const s = states?.[id];
+      out[id] = s && s.val !== null && s.val !== undefined ? { val: s.val, ts: s.ts ?? 0, lc: s.lc ?? s.ts ?? 0 } : null;
+    }
+    return out;
+  }
+
   async readNative(id: string): Promise<unknown> {
     await this.ready;
     const obj = await this.conn.getObject(id);
     return (obj as { native?: unknown } | null | undefined)?.native ?? null;
+  }
+
+  async readCommon(id: string): Promise<unknown> {
+    await this.ready;
+    const obj = await this.conn.getObject(id);
+    return (obj as { common?: unknown } | null | undefined)?.common ?? null;
   }
 
   onConnection(handler: (connected: boolean) => void): void {
@@ -165,8 +190,8 @@ export class DemoSource implements Source {
     // a made-up day: the value now and then, every 20 minutes, with some wobble
     const out: Record<string, [unknown, number][]> = {};
     for (const id of ids) {
-      const kamin = demoKaminReihe(id, from, to);
-      if (kamin) { out[id] = kamin; continue; }
+      const own = demoHistory(id, from, to);
+      if (own) { out[id] = own; continue; }
       const v = this.values.get(id);
       const pts: [unknown, number][] = [];
       for (let t = from; t <= to; t += 20 * 60_000) pts.push([typeof v === "number" ? Math.max(0, v * (0.6 + 0.4 * Math.sin(t / 3.6e6))) : v ?? null, t]);
@@ -181,8 +206,22 @@ export class DemoSource implements Source {
     return out;
   }
 
+  async readStates(ids: string[]): Promise<Record<string, StateInfo | null>> {
+    const out: Record<string, StateInfo | null> = {};
+    for (const id of ids) {
+      const v = this.values.get(id);
+      const [ts, lc] = DEMO_TIMES[id] ?? [Date.now() - 3_600_000, Date.now() - 3_600_000];
+      out[id] = v === undefined || v === null ? null : { val: v, ts, lc };
+    }
+    return out;
+  }
+
   async readNative(id: string): Promise<unknown> {
     return DEMO_NATIVE[id] ?? null;
+  }
+
+  async readCommon(id: string): Promise<unknown> {
+    return demoCommon(id, this.lang);
   }
 
   onConnection(handler: (connected: boolean) => void): void {

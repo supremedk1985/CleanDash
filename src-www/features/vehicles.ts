@@ -15,7 +15,10 @@
 import { ref } from "vue";
 import type { FeatureModule } from "./registry";
 import { rawConfig } from "../lib/store";
-import { clock, lang, t } from "../lib/i18n";
+import { lang, t } from "../lib/i18n";
+import { dayLabel, duration, moment } from "../lib/when";
+
+export { dayLabel, duration, moment };
 
 export type VehicleKind = "car" | "camper" | "bike" | "motorbike" | "trailer";
 
@@ -117,17 +120,6 @@ export function where(v: Vehicle): string {
   if (!v.place) return t("vehUnknown");
   const place = v.country ? `${v.place} (${v.country})` : v.place;
   return t(v.placeKm !== null && v.placeKm > IN_KM ? "vehNear" : "vehIn", { place });
-}
-
-/** A moment, as short as it stays unambiguous: "14:10" today, "Fr 18:15" this week, "26.10." before that. */
-export function moment(d: Date, now: Date): string {
-  const loc = lang.value === "de" ? "de-DE" : "en-GB";
-  const day = (x: Date) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
-  const days = Math.round((day(now) - day(d)) / 86_400_000);
-  if (days <= 0) return clock(d);
-  // some engines write "Fr.", some "Fr": always without the dot
-  if (days < 7) return `${d.toLocaleDateString(loc, { weekday: "short" }).replace(/\.$/, "")} ${clock(d)}`;
-  return d.toLocaleDateString(loc, d.getFullYear() === now.getFullYear() ? { day: "2-digit", month: "2-digit" } : { day: "2-digit", month: "2-digit", year: "numeric" });
 }
 
 /** "driving · 62 km/h", "parked since Fr 18:15", "last seen driving, 14:10". */
@@ -267,17 +259,6 @@ export function placeShort(p: Place): string {
   return p.placeKm !== null && p.placeKm > IN_KM ? t("vehNear", { place: name }) : name;
 }
 
-/** "7 min", "1 Std. 05 min", "2 Tage 14 Std." */
-export function duration(ms: number): string {
-  const min = Math.max(0, Math.round(ms / 60_000));
-  if (min < 60) return t("durMin", { m: min });
-  const h = Math.floor(min / 60), m = min % 60;
-  if (h < 24) return m ? t("durHourMin", { h, m: String(m).padStart(2, "0") }) : t("durHour", { h });
-  const d = Math.floor(h / 24), hh = h % 24;
-  // after a week the hours are noise
-  return hh && d < 7 ? t("durDayHour", { d, h: hh, days: d === 1 ? t("day1") : t("dayN") }) : t("durDay", { d, days: d === 1 ? t("day1") : t("dayN") });
-}
-
 export function kmText(km: number | null): string {
   if (km === null) return "–";
   const loc = lang.value === "de" ? "de-DE" : "en-GB";
@@ -293,16 +274,6 @@ export function signalText(rssi: number | null): string {
 export type TimelineEntry =
   | { kind: "trip"; trip: Trip; index: number; day: string }
   | { kind: "stop"; place: Place; from: Date | null; to: Date | null; at: [number, number] | null; day: string };
-
-/** Heading of a day in the list: "Heute", "Gestern", "Sa, 12.12." */
-export function dayLabel(d: Date, now: Date): string {
-  const loc = lang.value === "de" ? "de-DE" : "en-GB";
-  const day = (x: Date) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
-  const days = Math.round((day(now) - day(d)) / 86_400_000);
-  if (days === 0) return t("today");
-  if (days === 1) return t("yesterday");
-  return d.toLocaleDateString(loc, { weekday: "short", day: "2-digit", month: "2-digit" }).replace(/\.,/, ",");
-}
 
 /**
  * Trips and the stops between them, newest first. The stop after the newest trip is "now" (to = null) unless the

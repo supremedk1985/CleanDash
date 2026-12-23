@@ -86,6 +86,17 @@ describe("the last run and clean dishes", () => {
     expect(m.last?.aborted).toBe(true);
     expect(m.clean).toBe(false);
   });
+  it("knows programs after which nothing is clean", () => {
+    for (const p of ["PreRinse", "MachineCare"]) {
+      const m = machineInfo({ ...over, active: st(`Dishcare.Dishwasher.Program.${p}`, at(23, 0), at(23, 0)) }, morning);
+      expect([m.last?.program.endsWith(p), m.clean]).toEqual([true, false]);
+    }
+  });
+  it("does not take the moment a delayed start was set for the start", () => {
+    // set at 18:00 for 20:30: seven hours for a program of 4:40
+    const m = machineInfo({ ...over, active: st(ECO, at(18), at(18)) }, morning, TYPICAL);
+    expect([m.last?.from, m.last?.to, m.clean]).toEqual([null, at(1, 9, 23), false]);
+  });
   it("has no last run when the state changed long after it (switched on without starting)", () => {
     expect(machineInfo({ ...over, finished: null, state: st(`${S}Ready`, at(14, 0, 23)) }, at(15, 0, 23), TYPICAL).last).toBeNull();
   });

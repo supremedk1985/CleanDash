@@ -105,13 +105,17 @@ function supply(kind: Supply["kind"], empty: StateInfo | null | undefined, low: 
 
 /**
  * Does a run from `from` to `to` fit a program that usually takes `typical` ms? After a lost connection the adapter
- * writes the running program again, which would make the run look too short.
+ * writes the running program again, which would make the run look too short; with a delayed start it writes the program
+ * when the start is set, which would make it look too long.
  */
 function plausible(from: number, to: number, typical: number | null): boolean {
   const d = to - from;
   if (d < 5 * 60_000 || d > 12 * HOUR) return false;
-  return typical === null || (d > typical * 0.6 && d < typical * 1.6);
+  return typical === null || (d > typical * 0.6 && d < typical * 1.2);
 }
+
+/** Programs after which nothing is clean: rinsing off until later, and looking after the machine itself. */
+const NO_WASH = /(PreRinse|MachineCare|SteamFresh)$/;
 
 /** `typical`: how long the active program usually takes, in seconds (null = unknown). */
 export function machineInfo(r: Readings, now: number, typical: number | null = null): MachineInfo {
@@ -152,7 +156,7 @@ export function machineInfo(r: Readings, now: number, typical: number | null = n
     door, doorAt: r.door ? r.door.lc : null,
     supplies: [...supply("salt", r.saltEmpty, r.saltLow), ...supply("rinse", r.rinseEmpty, r.rinseLow)],
     last,
-    clean: untouched && !last!.aborted,
+    clean: untouched && !last!.aborted && !NO_WASH.test(last!.program),
   };
 }
 

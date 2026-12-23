@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { extremes, held, meanBetween, points, since, usualValue, type Point } from "../src-www/lib/series";
-import { isRecorded } from "../src-www/features/roomHistory";
+import { isRecorded } from "../src-www/lib/recorded";
 import { buildConfig } from "../src-www/lib/config";
 
 const M = 60_000;

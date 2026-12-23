@@ -13,6 +13,7 @@
 import { computed, ref } from "vue";
 import { fetchBulk, fetchStates, history, type StateInfo } from "../compat/iobroker";
 import { getSource, rawConfig } from "../lib/store";
+import { isRecorded } from "../lib/recorded";
 import { machineState, type MachineState } from "../lib/tiles";
 import { num, truthy } from "../lib/values";
 import type { FeatureModule } from "./registry";
@@ -224,11 +225,13 @@ export const dishwasher = computed<MachineInfo | null>(() => {
   return machineInfo(r, now.value, typical);
 });
 
+let programRecorded = false;
 /** Names, durations and estimates of the programs: they hardly ever change, so once at the start and for the window. */
 export async function loadPrograms(): Promise<void> {
   const b = base();
   if (!b) return;
   const common = (await getSource().readCommon(`${b}.${ID.active}`)) as { states?: Record<string, unknown> } | null;
+  programRecorded = isRecorded(common);
   const names = Object.fromEntries(Object.entries(common?.states ?? {}).filter((e): e is [string, string] => typeof e[1] === "string"));
   const ids = Object.keys(names).flatMap((key) =>
     ["RemainingProgramTime", "EnergyForecast", "WaterForecast"].map((o) => `${b}.programs.selected.options.${shortKey(key)}.BSH_Common_Option_${o}`));
@@ -242,10 +245,11 @@ export async function loadRuns(days = 30): Promise<Run[]> {
   if (!b) return [];
   const to = Date.now();
   const v = await history([`${b}.${ID.state}`, `${b}.${ID.active}`], to - days * 24 * HOUR, to);
-  const programs = v[`${b}.${ID.active}`] ?? [];
+  let ran = v[`${b}.${ID.active}`] ?? [];
   // recorded only when it changes: nothing in the whole time means that it was always the current one
   const current = readings.value?.active?.val;
-  return runsFromHistory(v[`${b}.${ID.state}`] ?? [], programs.length || typeof current !== "string" ? programs : [[current, 0]]);
+  if (!ran.length && programRecorded && typeof current === "string") ran = [[current, 0]];
+  return runsFromHistory(v[`${b}.${ID.state}`] ?? [], ran);
 }
 
 export async function poll(): Promise<void> {

@@ -16,8 +16,8 @@ const runs = ref<Run[]>([]);
 
 watch(visible, (open) => {
   if (!open) return;
-  loadPrograms().catch(() => undefined);              // keeps the list it has
-  loadRuns().then((r) => (runs.value = r), () => (runs.value = []));
+  loadPrograms().catch(() => undefined)               // keeps the list it has
+    .then(() => loadRuns()).then((r) => (runs.value = r), () => (runs.value = []));
 }, { immediate: true });
 
 const name = (key: string) => programName(key, programNames.value);

@@ -4,7 +4,7 @@
  */
 import { Connection } from "@iobroker/socket-client";
 import type { RawConfig } from "./config";
-import { DEMO_NATIVE, DEMO_TIMES, DEMO_VALUES, demoCommon, demoConfig, demoHistory } from "./demo";
+import { DEMO_NATIVE, DEMO_VALUES, demoCommon, demoConfig, demoHistory, demoTimes } from "./demo";
 
 export interface SystemInfo {
   language?: string;
@@ -210,7 +210,7 @@ export class DemoSource implements Source {
     const out: Record<string, StateInfo | null> = {};
     for (const id of ids) {
       const v = this.values.get(id);
-      const [ts, lc] = DEMO_TIMES[id] ?? [Date.now() - 3_600_000, Date.now() - 3_600_000];
+      const [ts, lc] = demoTimes(id);
       out[id] = v === undefined || v === null ? null : { val: v, ts, lc };
     }
     return out;

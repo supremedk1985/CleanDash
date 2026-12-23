@@ -201,7 +201,7 @@ input[type="range"] { accent-color: var(--warm); height: 32px; }
 
 /* tabs (dialogs) */
 .tabs { display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: color-mix(in srgb, var(--muted) 12%, transparent); }
-.tab { flex: 1; padding: 8px; border: 0; border-radius: 10px; background: transparent; cursor: pointer; color: var(--muted); }
+.tab { flex: 1; min-height: 44px; padding: 8px; border: 0; border-radius: 10px; background: transparent; cursor: pointer; color: var(--muted); }
 .tab.active { background: var(--card); color: var(--text); font-weight: 600; box-shadow: var(--shadow); }
 
 /* weather */

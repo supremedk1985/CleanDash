@@ -2,6 +2,7 @@
  * A made-up house for development, screenshots and the demo. No real device, no real home.
  */
 import type { RawConfig } from "./config";
+import { DEMO_FUEL_TIMES, demoFuel, demoTileHistory } from "./demoTiles";
 
 const d = (s: string) => `0_userdata.0.demo.${s}`;
 
@@ -68,6 +69,7 @@ export const DEMO_CONFIG: RawConfig = {
   energyTitle: "",
   trashInstance: "trashschedule.0",
   dishwasherDevice: "homeconnect.0.DEMO",
+  fuelInstance: "tankerkoenig.0",
   stovePrefix: d("stove"),
   timerDevices: [{ name: "Kitchen", device: "alexa2.0.Echo-Devices.DEMO" }],
   vehiclesUrl: demoVehicles(false),
@@ -193,8 +195,11 @@ function demoDishwasher(id: string, from: number, to: number): [unknown, number]
   return out;
 }
 
-/** When a value was last written and last changed, for those whose time says something ([ts, lc]). */
-export const DEMO_TIMES: Record<string, [number, number]> = {
+/** When a value was last written and last changed, for those whose time says something ([ts, lc]); otherwise an hour ago. */
+export function demoTimes(id: string): [number, number] {
+  return DEMO_TIMES[id] ?? DEMO_FUEL_TIMES[id] ?? [Date.now() - 3_600_000, Date.now() - 3_600_000];
+}
+const DEMO_TIMES: Record<string, [number, number]> = {
   [`${DW}.programs.active.BSH_Common_Root_ActiveProgram`]: [Date.now() - 78 * 60_000, Date.now() - 78 * 60_000],
   [`${DW}.programs.active.options.BSH_Common_Option_RemainingProgramTime`]: [Date.now(), Date.now()],
   [`${DW}.status.BSH_Common_Status_OperationState`]: [Date.now() - 78 * 60_000, Date.now() - 78 * 60_000],
@@ -209,7 +214,7 @@ export function demoCommon(id: string, lang: string): unknown {
 
 /** Recorded values made up for the demo; null = nothing special for this datapoint. */
 export function demoHistory(id: string, from: number, to: number): [unknown, number][] | null {
-  return demoKaminReihe(id, from, to) ?? demoDishwasher(id, from, to);
+  return demoKaminReihe(id, from, to) ?? demoDishwasher(id, from, to) ?? demoTileHistory(id, from, to);
 }
 
 /** Eckwerte des erfundenen Demo-Kamins (siehe demoKaminTemp). */
@@ -231,6 +236,7 @@ export const DEMO_VALUES: Record<string, unknown> = {
   [`${DW}.events.Dishcare_Dishwasher_Event_RinseAidNearlyEmpty`]: "BSH.Common.EnumType.EventPresentState.Present",
   [`${DW}.general.connected`]: true,
   ...demoPrograms(),
+  ...demoFuel(),
   "bring.0.demo-list.content": JSON.stringify([{ name: "Milk", specification: "2 litres" }, { name: "Bread" }, { name: "Apples" }, { name: "Coffee" }]),
   "bring.0.demo-list.recentContent": JSON.stringify([{ name: "Butter" }, { name: "Eggs" }, { name: "Cheese" }, { name: "Bananas" }]),
   [d("living.temp")]: 21.4, [d("living.set")]: 21, [d("living.hum")]: 46, [d("living.valve")]: 12, [d("living.window")]: false,

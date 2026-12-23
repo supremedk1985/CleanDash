@@ -29,7 +29,7 @@ devices, instances and addresses all come from the settings.
 | **Robot mower** | navimow adapter | Map with dock and live position, start, pause, resume, send home |
 | **Robot vacuum** | roborock adapter | State, battery, area, station (water tanks, dust bag, filter), start and dock |
 | **3D printer** | octoprint adapter | Progress, time left, temperatures, optional webcam picture |
-| **Fuel prices** | tankerkoenig adapter | Your stations, cheapest first |
+| **Fuel prices** | tankerkoenig adapter | The cheapest E10 and diesel with the last change and today's low; tap for all your stations: price, opening hours, where the price stands between today's low and high, and what 50 litres cost now and at the low. The course over a week or four and the hour that is usually cheapest need the history adapter logging `stations.<n>.<fuel>.feed` |
 | **Dehumidifier** | sonoff adapter (Tasmota plug) | On/off, power, energy today; the 24-hour and 7-day history needs the history adapter logging `POWER` and `ENERGY_Power` |
 | **Kitchen timers** | alexa2 adapter | Every running timer of the Echo devices you pick, with a countdown large enough to read from across the room, its name and the time it ends — the tile appears only while a timer runs. Display only: timers are set and stopped by voice |
 | **Vehicles** | JSON file | Where your vehicles are, in words: at home, in or near a place, driving or parked and since when ([format](#data-formats)); tap a vehicle for its trips of the last weeks with the route on a map, distances, stops and the tracker |
@@ -247,6 +247,8 @@ energy arrive live over the socket; the other tiles ask every 5 seconds (or 90 s
   “ready” by then), the running program, low salt and rinse aid; a tap opens the last run, the door, the programs
   compared with the time each would be done, and the recorded runs. Finished, paused, fault and delayed start now have
   words of their own instead of “off / no status”
+- Fuel prices: today's low with its time on the tile; a tap opens all stations with today's range, opening hours and the
+  price of a tank, and — once the history adapter records the prices — their course and the usually cheapest hour
 - Escape closes every window (it did so only after a click inside the window)
 
 ### 0.5.3 (2026-12-15)

@@ -4,10 +4,11 @@
  * switch and dimmer, the shutters with fully open / fully closed and a slider. Sliders send when released. Where the
  * history adapter records the room, a tap on the temperature opens its course (RoomHistory).
  */
-import { computed, defineAsyncComponent, ref, watch } from "vue";
+import { computed, ref, watch } from "vue";
 import { mdiArrowDownBold, mdiArrowUpBold, mdiChartLine, mdiClose, mdiLightbulbOn, mdiLightbulbOutline, mdiMinus, mdiPlus, mdiThermometer, mdiWindowShutter } from "@mdi/js";
 import Icon from "./Icon.vue";
 import OnOff from "./OnOff.vue";
+import RoomHistory from "./RoomHistory.vue";
 import { ask, dimLamp, lampStates, moveShutter, setSetpoint, switchLamp, switchLamps, values } from "../lib/store";
 import { clampSetpoint, num, roomLight, shutterClosed, truthy } from "../lib/values";
 import type { Lamp, Room, Shutter } from "../lib/config";
@@ -15,7 +16,6 @@ import { number1, t } from "../lib/i18n";
 import { hasHistory } from "../features/roomHistory";
 import { beiRuhe } from "../lib/idle";
 import { focusWhenOpen } from "../lib/dialogFocus";
-const RoomHistory = defineAsyncComponent(() => import("./RoomHistory.vue"));
 
 const props = defineProps<{ room: Room | null }>();
 const emit = defineEmits<{ (e: "close"): void }>();

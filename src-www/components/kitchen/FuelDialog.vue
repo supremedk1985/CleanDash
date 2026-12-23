@@ -64,9 +64,8 @@ function change(f: StationFuel): string {
   const n = c === 0 ? "±0" : c > 0 ? `+${c}` : `−${-c}`;
   return t("fuelChange", { n, time: moment(new Date(f.since), now.value) });
 }
-function hours(s: Station): string {
-  if (s.allDay) return t("fuelAllDay");
-  return s.hours.map((h) => `${h.days} ${h.from}–${h.to}`.trim()).join(" · ");
+function hours(s: Station): string[] {
+  return s.allDay ? [t("fuelAllDay")] : s.hours.map((h) => `${h.days} ${h.from}–${h.to}`.trim());
 }
 const euro = (x: number) => `${price(x)} €`;
 
@@ -180,7 +179,7 @@ const profileChart = computed(() => {
               <span><PumpPrice :value="s.fuels[kind]!.high!.price" /> · {{ clock(new Date(s.fuels[kind]!.high!.at)) }}</span>
             </div>
           </div>
-          <div class="fuel-hours"><span v-if="s.open !== null" class="fuel-state" :class="s.open ? 'fuel-open' : 'fuel-closed'">{{ t(s.open ? "fuelOpen" : "fuelClosed") }}</span> {{ hours(s) }}</div>
+          <div class="fuel-hours"><span v-if="s.open !== null" class="fuel-state" :class="s.open ? 'fuel-open' : 'fuel-closed'">{{ t(s.open ? "fuelOpen" : "fuelClosed") }}</span> <template v-for="(h, i) in hours(s)" :key="h">{{ i ? " · " : "" }}<span class="whitespace-nowrap">{{ h }}</span></template></div>
         </div>
       </div>
 

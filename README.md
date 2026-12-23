@@ -5,7 +5,7 @@
 **A clean, ready-made dashboard for wall tablets.** Pick your datapoints in the ioBroker admin, open the page on a
 tablet, done. No widgets to draw, no CSS to write: CleanDash looks tidy out of the box, in light and dark.
 
-> **Status: early version (0.4.0).** [German quick guide](docs/de/README.md). All tiles below work; not yet in the ioBroker repository. Feedback welcome.
+> **Status: early version (0.6.0).** [German quick guide](docs/de/README.md). All tiles below work; not yet in the ioBroker repository. Feedback welcome.
 
 ![CleanDash on a tablet (demo house, made-up values, German interface)](docs/screenshot-dark.png)
 
@@ -51,8 +51,9 @@ another place or column, or hide it with the eye; *Done* saves the order in this
 phone can each have their own. *Reset* brings back the default order.
 
 Also: **asks before switching** (always or only for several devices at once), **light and dark** by sunrise and
-sunset at the location from the ioBroker system settings, **English and German** for rooms, energy, waste, notices and
-move mode (the weather details and the other tiles are German for now), and **your login, your rights**: the page connects through the ioBroker
+sunset at the location from the ioBroker system settings, **English and German** for rooms, energy, waste, dishwasher,
+fuel, 3D printer, internet speed, vehicles, timers, fireplace, notices and move mode (the weather details and the other
+tiles are German for now), and **your login, your rights**: the page connects through the ioBroker
 web adapter, so its authentication and user permissions apply. No cloud, nothing leaves your network except the
 optional Open-Meteo forecast.
 
@@ -241,7 +242,7 @@ energy arrive live over the socket; the other tiles ask every 5 seconds (or 90 s
 	### **WORK IN PROGRESS**
 -->
 
-### **WORK IN PROGRESS**
+### 0.6.0 (2026-12-24)
 - Waste collection: a tap opens a calendar with every collection of the coming weeks and, per bin, the next two dates; a
   tap on a bin shows only its days
 - Dishwasher: “dishes are clean, not unloaded yet” after a run until the door is opened (the machine itself only says

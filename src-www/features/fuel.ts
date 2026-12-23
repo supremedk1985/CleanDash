@@ -13,6 +13,7 @@ import { fetchBulk, fetchState, fetchStates, history, type StateInfo } from "../
 import type { FeatureModule } from "./registry";
 import { rawConfig } from "../lib/store";
 import { num } from "../lib/values";
+import { meanBetween, points, type Point } from "../lib/series";
 
 export interface FuelEntry {
   station: string;
@@ -125,22 +126,12 @@ export function cents(a: number, b: number): number { return Math.round((a - b) 
 
 // --- recorded prices ----------------------------------------------------------------------------------------------
 
-export type PricePoint = [price: number, at: number];
+export type PricePoint = Point;
 
 /** Recorded values → prices in order of time; gaps, zeros and repeated values are left out. */
 export function pricePoints(raw: [unknown, number][]): PricePoint[] {
-  const s = raw.filter((p): p is PricePoint => typeof p[0] === "number" && p[0] > 0).sort((a, b) => a[1] - b[1]);
+  const s = points(raw).filter((p) => p[0] > 0);
   return s.filter((p, i) => i === 0 || p[0] !== s[i - 1][0]);
-}
-
-/** Mean of a price that holds until the next one, between two times; null before the first price. */
-function meanBetween(s: PricePoint[], from: number, to: number): number | null {
-  let sum = 0, time = 0;
-  for (let i = 0; i < s.length; i++) {
-    const a = Math.max(s[i][1], from), b = Math.min(s[i + 1]?.[1] ?? to, to);
-    if (b > a) { sum += s[i][0] * (b - a); time += b - a; }
-  }
-  return time > 0 ? sum / time : null;
 }
 
 /** The best price at any time when several stations are recorded. */

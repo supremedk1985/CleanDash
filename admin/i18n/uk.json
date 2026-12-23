@@ -103,5 +103,7 @@
   "Kitchen timers (alexa2 adapter): pick every Echo device whose timers the dashboard should show. The tile appears only while a timer runs.": "Кухонні таймери (адаптер alexa2): виберіть кожен пристрій Echo, таймери якого має показувати панель. Плитка з'являється лише поки працює таймер.",
   "Echo device": "Пристрій Echo",
   "Vehicles: map for the trip window": "Транспорт: мапа у вікні поїздок",
-  "Empty = OpenStreetMap (the tablet loads map pictures from there). \"off\" = no map, only the shape of the route. Or your own tile server with {z} {x} {y}": "Порожньо = OpenStreetMap (планшет завантажує звідти зображення мапи). \"off\" = без мапи, лише форма маршруту. Або власний сервер тайлів з {z} {x} {y}"
+  "Empty = OpenStreetMap (the tablet loads map pictures from there). \"off\" = no map, only the shape of the route. Or your own tile server with {z} {x} {y}": "Порожньо = OpenStreetMap (планшет завантажує звідти зображення мапи). \"off\" = без мапи, лише форма маршруту. Або власний сервер тайлів з {z} {x} {y}",
+  "History from": "Історія з",
+  "History from: a tap on a room's temperature shows its course when the history adapter records it. If another device is recorded than the one shown (with Homematic IP the wall thermostat instead of the room group), pick any datapoint of that device here; otherwise leave it empty.": "Історія з: дотик до температури кімнати показує її перебіг, якщо її записує адаптер history. Якщо записується інший пристрій, а не показаний (у Homematic IP настінний термостат замість групи кімнати), виберіть тут будь-яку точку даних цього пристрою; інакше залиште порожнім."
 }

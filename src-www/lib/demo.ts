@@ -2,7 +2,7 @@
  * A made-up house for development, screenshots and the demo. No real device, no real home.
  */
 import type { RawConfig } from "./config";
-import { DEMO_CAMERA, DEMO_FUEL_TIMES, demoFuel, demoPrinter, demoSpeed, demoTileHistory } from "./demoTiles";
+import { DEMO_CAMERA, DEMO_FUEL_TIMES, demoFuel, demoPrinter, demoSpeed, demoTileHistory, isDemoRoom } from "./demoTiles";
 
 const d = (s: string) => `0_userdata.0.demo.${s}`;
 
@@ -210,8 +210,9 @@ const DEMO_TIMES: Record<string, [number, number]> = {
   [`${DW}.status.BSH_Common_Status_DoorState`]: [Date.now() - 80 * 60_000, Date.now() - 80 * 60_000],
 };
 
-/** The `common` part of a demo object: here only the program names of the dishwasher. */
+/** The `common` part of a demo object: the program names of the dishwasher, and which rooms are recorded. */
 export function demoCommon(id: string, lang: string): unknown {
+  if (isDemoRoom(id)) return { custom: { "history.0": { enabled: true } } };
   if (id !== `${DW}.programs.active.BSH_Common_Root_ActiveProgram`) return null;
   return { states: Object.fromEntries(Object.entries(DEMO_PROGRAMS).map(([key, [en, de]]) => [`Dishcare.Dishwasher.Program.${key}`, lang === "de" ? de : en])) };
 }

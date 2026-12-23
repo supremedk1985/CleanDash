@@ -103,5 +103,7 @@
   "Kitchen timers (alexa2 adapter): pick every Echo device whose timers the dashboard should show. The tile appears only while a timer runs.": "Timer da cucina (adattatore alexa2): scegli ogni dispositivo Echo di cui la dashboard deve mostrare i timer. Il riquadro appare solo mentre un timer è in corso.",
   "Echo device": "Dispositivo Echo",
   "Vehicles: map for the trip window": "Veicoli: mappa della finestra dei viaggi",
-  "Empty = OpenStreetMap (the tablet loads map pictures from there). \"off\" = no map, only the shape of the route. Or your own tile server with {z} {x} {y}": "Vuoto = OpenStreetMap (il tablet carica da lì le immagini della mappa). \"off\" = nessuna mappa, solo il tracciato. Oppure un proprio server di tile con {z} {x} {y}"
+  "Empty = OpenStreetMap (the tablet loads map pictures from there). \"off\" = no map, only the shape of the route. Or your own tile server with {z} {x} {y}": "Vuoto = OpenStreetMap (il tablet carica da lì le immagini della mappa). \"off\" = nessuna mappa, solo il tracciato. Oppure un proprio server di tile con {z} {x} {y}",
+  "History from": "Cronologia da",
+  "History from: a tap on a room's temperature shows its course when the history adapter records it. If another device is recorded than the one shown (with Homematic IP the wall thermostat instead of the room group), pick any datapoint of that device here; otherwise leave it empty.": "Cronologia da: toccando la temperatura di una stanza se ne vede l'andamento, se l'adattatore history la registra. Se viene registrato un dispositivo diverso da quello mostrato (con Homematic IP il termostato a parete invece del gruppo della stanza), scegliere qui un punto dati qualsiasi di quel dispositivo; altrimenti lasciare vuoto."
 }

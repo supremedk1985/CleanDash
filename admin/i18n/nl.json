@@ -103,5 +103,7 @@
   "Kitchen timers (alexa2 adapter): pick every Echo device whose timers the dashboard should show. The tile appears only while a timer runs.": "Keukentimers (alexa2-adapter): kies elk Echo-apparaat waarvan het dashboard de timers moet tonen. De tegel verschijnt alleen zolang er een timer loopt.",
   "Echo device": "Echo-apparaat",
   "Vehicles: map for the trip window": "Voertuigen: kaart in het rittenvenster",
-  "Empty = OpenStreetMap (the tablet loads map pictures from there). \"off\" = no map, only the shape of the route. Or your own tile server with {z} {x} {y}": "Leeg = OpenStreetMap (de tablet laadt de kaartafbeeldingen daarvandaan). \"off\" = geen kaart, alleen de vorm van de route. Of een eigen tegelserver met {z} {x} {y}"
+  "Empty = OpenStreetMap (the tablet loads map pictures from there). \"off\" = no map, only the shape of the route. Or your own tile server with {z} {x} {y}": "Leeg = OpenStreetMap (de tablet laadt de kaartafbeeldingen daarvandaan). \"off\" = geen kaart, alleen de vorm van de route. Of een eigen tegelserver met {z} {x} {y}",
+  "History from": "Verloop van",
+  "History from: a tap on a room's temperature shows its course when the history adapter records it. If another device is recorded than the one shown (with Homematic IP the wall thermostat instead of the room group), pick any datapoint of that device here; otherwise leave it empty.": "Verloop van: tikken op de temperatuur van een kamer toont het verloop als de history-adapter het vastlegt. Wordt een ander apparaat vastgelegd dan het getoonde (bij Homematic IP de wandthermostaat in plaats van de kamergroep), kies hier dan een willekeurig datapunt van dat apparaat; laat het anders leeg."
 }

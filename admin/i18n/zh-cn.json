@@ -103,5 +103,7 @@
   "Kitchen timers (alexa2 adapter): pick every Echo device whose timers the dashboard should show. The tile appears only while a timer runs.": "厨房计时器（alexa2 适配器）：选择需要在仪表板上显示计时器的每台 Echo 设备。只有在计时器运行时才显示此磁贴。",
   "Echo device": "Echo 设备",
   "Vehicles: map for the trip window": "车辆：行程窗口中的地图",
-  "Empty = OpenStreetMap (the tablet loads map pictures from there). \"off\" = no map, only the shape of the route. Or your own tile server with {z} {x} {y}": "留空 = OpenStreetMap（平板从那里加载地图图片）。\"off\" = 不显示地图，只显示路线形状。或填写带 {z} {x} {y} 的自有瓦片服务器"
+  "Empty = OpenStreetMap (the tablet loads map pictures from there). \"off\" = no map, only the shape of the route. Or your own tile server with {z} {x} {y}": "留空 = OpenStreetMap（平板从那里加载地图图片）。\"off\" = 不显示地图，只显示路线形状。或填写带 {z} {x} {y} 的自有瓦片服务器",
+  "History from": "历史来源",
+  "History from: a tap on a room's temperature shows its course when the history adapter records it. If another device is recorded than the one shown (with Homematic IP the wall thermostat instead of the room group), pick any datapoint of that device here; otherwise leave it empty.": "历史来源：如果 history 适配器记录了房间温度，点按温度即可查看其变化。如果记录的是另一个设备而不是所显示的设备（Homematic IP 中为墙装温控器而非房间组），请在此选择该设备的任意数据点；否则留空。"
 }

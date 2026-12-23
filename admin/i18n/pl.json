@@ -103,5 +103,7 @@
   "Kitchen timers (alexa2 adapter): pick every Echo device whose timers the dashboard should show. The tile appears only while a timer runs.": "Minutniki kuchenne (adapter alexa2): wybierz każde urządzenie Echo, którego minutniki ma pokazywać panel. Kafelek pojawia się tylko wtedy, gdy działa minutnik.",
   "Echo device": "Urządzenie Echo",
   "Vehicles: map for the trip window": "Pojazdy: mapa w oknie przejazdów",
-  "Empty = OpenStreetMap (the tablet loads map pictures from there). \"off\" = no map, only the shape of the route. Or your own tile server with {z} {x} {y}": "Puste = OpenStreetMap (tablet pobiera stamtąd obrazy mapy). \"off\" = bez mapy, tylko kształt trasy. Albo własny serwer kafelków z {z} {x} {y}"
+  "Empty = OpenStreetMap (the tablet loads map pictures from there). \"off\" = no map, only the shape of the route. Or your own tile server with {z} {x} {y}": "Puste = OpenStreetMap (tablet pobiera stamtąd obrazy mapy). \"off\" = bez mapy, tylko kształt trasy. Albo własny serwer kafelków z {z} {x} {y}",
+  "History from": "Historia z",
+  "History from: a tap on a room's temperature shows its course when the history adapter records it. If another device is recorded than the one shown (with Homematic IP the wall thermostat instead of the room group), pick any datapoint of that device here; otherwise leave it empty.": "Historia z: dotknięcie temperatury pokoju pokazuje jej przebieg, jeśli adapter history ją zapisuje. Jeśli zapisywane jest inne urządzenie niż wyświetlane (w Homematic IP termostat ścienny zamiast grupy pokoju), wybierz tutaj dowolny punkt danych tego urządzenia; w przeciwnym razie zostaw puste."
 }

@@ -1,6 +1,6 @@
 /**
  * Made-up data for the tiles of the demo house that need more than a value or two (see demo.ts): three invented petrol
- * stations, a 3D printer and an internet line. No real device, station or place.
+ * stations, a 3D printer, an internet line and the course of the rooms. No real device, station or place.
  */
 type History = [unknown, number][];
 const MINUTE = 60_000, HOUR = 60 * MINUTE;
@@ -100,7 +100,29 @@ export function demoSpeed(): string {
   }));
 }
 
+// --- rooms: warmer by day, cooler by night, a damp bathroom after the shower ------------------------------------------
+const ROOM = /^0_userdata\.0\.demo\.(living|kitchen|office|bed|kids|bath)\.(temp|hum|set)$/;
+const ROOMS: Record<string, { temp: number; hum: number; set: number }> = {
+  living: { temp: 21.4, hum: 46, set: 21 }, kitchen: { temp: 22.1, hum: 52, set: 20.5 }, office: { temp: 20.2, hum: 45, set: 20 },
+  bed: { temp: 18.6, hum: 55, set: 18 }, kids: { temp: 20.9, hum: 48, set: 21 }, bath: { temp: 23, hum: 61, set: 22.5 },
+};
+export function isDemoRoom(id: string): boolean { return ROOM.test(id); }
+function roomHistory(id: string, from: number, to: number): History | null {
+  const m = ROOM.exec(id);
+  if (!m) return null;
+  const room = ROOMS[m[1]], what = m[2] as "temp" | "hum" | "set", out: History = [];
+  const value = (at: number) => {
+    const d = new Date(at), h = d.getHours() + d.getMinutes() / 60, day = Math.cos(((h - 16) / 24) * 2 * Math.PI);
+    const shower = m[1] === "bath" ? [7.2, 20].reduce((x, s) => x + (h >= s && h < s + 3 ? 22 * Math.exp(-(h - s) * 1.6) : 0), 0) : 0;
+    if (what === "set") return h >= 22 || h < 6 ? room.set - 1.5 : room.set;
+    if (what === "temp") return Math.round((room.temp - 0.7 + 0.8 * day + 0.3 * Math.sin(at / 4.1e7) + shower / 18) * 10) / 10;
+    return Math.round(room.hum + 2 - 4 * day + 2 * Math.sin(at / 5.3e7) + shower);
+  };
+  for (let at = from; at <= to; at += 10 * MINUTE) { const v = value(at); if (out.at(-1)?.[0] !== v) out.push([v, at]); }
+  return out;
+}
+
 /** Recorded values of these tiles; null = not one of them. */
 export function demoTileHistory(id: string, from: number, to: number): History | null {
-  return fuelHistory(id, from, to);
+  return fuelHistory(id, from, to) ?? roomHistory(id, from, to);
 }

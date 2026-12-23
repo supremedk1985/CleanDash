@@ -1,16 +1,19 @@
 <script setup lang="ts">
 /**
  * One room in detail: temperature with setpoint (− / + in 0.5 steps, applied with one button), every lamp with
- * switch and dimmer, the shutters with fully open / fully closed and a slider. Sliders send when released.
+ * switch and dimmer, the shutters with fully open / fully closed and a slider. Sliders send when released. Where the
+ * history adapter records the room, a tap on the temperature opens its course (RoomHistory).
  */
-import { computed, ref, watch } from "vue";
-import { mdiArrowDownBold, mdiArrowUpBold, mdiClose, mdiLightbulbOn, mdiLightbulbOutline, mdiMinus, mdiPlus, mdiThermometer, mdiWindowShutter } from "@mdi/js";
+import { computed, defineAsyncComponent, ref, watch } from "vue";
+import { mdiArrowDownBold, mdiArrowUpBold, mdiChartLine, mdiClose, mdiLightbulbOn, mdiLightbulbOutline, mdiMinus, mdiPlus, mdiThermometer, mdiWindowShutter } from "@mdi/js";
 import Icon from "./Icon.vue";
 import OnOff from "./OnOff.vue";
 import { ask, dimLamp, lampStates, moveShutter, setSetpoint, switchLamp, switchLamps, values } from "../lib/store";
 import { clampSetpoint, num, roomLight, shutterClosed, truthy } from "../lib/values";
 import type { Lamp, Room, Shutter } from "../lib/config";
 import { number1, t } from "../lib/i18n";
+import { hasHistory } from "../features/roomHistory";
+const RoomHistory = defineAsyncComponent(() => import("./RoomHistory.vue"));
 
 const props = defineProps<{ room: Room | null }>();
 const emit = defineEmits<{ (e: "close"): void }>();
@@ -37,6 +40,17 @@ function applySetpoint() {
   if (!r || v === null) return;
   ask({ text: t("askSetpoint", { room: r.name, value: number1(v) }), run: async () => { await setSetpoint(r, v); wanted.value = null; } });
 }
+
+// the course of the values: offered only where they are recorded, opened by a tap so that nothing jumps by itself
+const recorded = ref(false);
+const course = ref(false);
+watch(() => props.room, async (r) => {
+  recorded.value = false; course.value = false;
+  if (!r) return;
+  const yes = await hasHistory(r).catch(() => false);
+  if (props.room === r) recorded.value = yes;
+}, { immediate: true });
+function toggleCourse() { if (recorded.value) course.value = !course.value; }
 
 const together = computed(() => roomLight(props.room?.lamps ?? [], lampStates.value));
 
@@ -78,14 +92,19 @@ function roomOff() {
       </header>
 
       <div v-if="room.temperature || room.setpoint" class="climate">
+        <div class="climate-now" :class="{ 'climate-tap': recorded }" :role="recorded ? 'button' : undefined" :tabindex="recorded ? 0 : undefined"
+          :aria-expanded="recorded ? course : undefined" :aria-label="recorded ? t('roomCourse') : undefined" data-test="room-climate"
+          @click="toggleCourse" @keydown.enter="toggleCourse" @keydown.space.prevent="toggleCourse">
         <Icon class="muted" :path="mdiThermometer" :size="32" />
-        <div class="grow">
-          <div class="temp">{{ number1(temp) }}<span class="deg">°</span></div>
-          <div class="muted small">
+        <span class="grow">
+          <span class="temp">{{ number1(temp) }}<span class="deg">°</span></span>
+          <span class="muted small block">
             <template v-if="hum !== null">{{ t("humidity") }} {{ Math.round(hum) }} %</template>
             <template v-if="hum !== null && heating !== null"> · </template>
             <template v-if="heating !== null">{{ heating ? t("heating") : t("heatingIdle") }}</template>
-          </div>
+          </span>
+        </span>
+        <Icon v-if="recorded" class="climate-more" :class="{ on: course }" :path="mdiChartLine" :size="26" />
         </div>
         <div v-if="room.setpoint" class="setpoint">
           <button type="button" class="icon-btn round" :aria-label="t('colder')" data-test="colder" @click="step(-0.5)"><Icon :path="mdiMinus" /></button>
@@ -97,6 +116,8 @@ function roomOff() {
           <button v-if="wanted !== null && wanted !== current" type="button" class="btn small primary" data-test="apply-setpoint" @click="applySetpoint">OK</button>
         </div>
       </div>
+
+      <RoomHistory v-if="course" :room="room" />
 
       <div v-if="room.lamps.length" class="list">
         <div class="list-head">

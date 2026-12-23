@@ -363,6 +363,10 @@ const de = {
   netSpan: "Langsamste Messung {slow} ({slowTime}), schnellste {fast} ({fastTime}).",
   netList: "Messungen",
   netNote: "Läuft während einer Messung ein großer Download oder ein Film, fällt sie niedriger aus – eine einzelne schwache Zahl sagt wenig.",
+  roomCourse: "Verlauf von Temperatur und Feuchte",
+  roomLowest: "Tiefst",
+  roomHighest: "Höchst",
+  roomMean: "Im Mittel",
 };
 
 const en: typeof de = {
@@ -724,6 +728,10 @@ const en: typeof de = {
   netSpan: "Slowest measurement {slow} ({slowTime}), fastest {fast} ({fastTime}).",
   netList: "Measurements",
   netNote: "A big download or a film during a measurement makes it slower – a single weak number says little.",
+  roomCourse: "Course of temperature and humidity",
+  roomLowest: "Lowest",
+  roomHighest: "Highest",
+  roomMean: "Mean",
 };
 
 export type Key = keyof typeof de;

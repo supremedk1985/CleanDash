@@ -39,7 +39,7 @@
         "theme": {
           "type": "select",
           "label": "Light or dark",
-          "help": "Automatic uses sunrise and sunset at the location set in the ioBroker system settings. \u201cFrom the kiosk app\u201d lets an app around the page (such as CleanKiosk) decide by the room light; without one it works like Automatic",
+          "help": "Automatic uses sunrise and sunset at the location set in the ioBroker system settings. “From the kiosk app” lets an app around the page (such as CleanKiosk) decide by the room light; without one it works like Automatic",
           "options": [
             {
               "label": "Automatic",
@@ -100,7 +100,7 @@
               "type": "text",
               "attr": "name",
               "title": "Name",
-              "width": "12%",
+              "width": "10%",
               "filter": false,
               "sort": false,
               "default": ""
@@ -118,7 +118,7 @@
               "type": "objectId",
               "attr": "temperature",
               "title": "Temperature",
-              "width": "14%",
+              "width": "13%",
               "filter": false,
               "sort": false,
               "default": ""
@@ -127,7 +127,7 @@
               "type": "objectId",
               "attr": "setpoint",
               "title": "Setpoint",
-              "width": "14%",
+              "width": "12%",
               "filter": false,
               "sort": false,
               "default": ""
@@ -145,7 +145,7 @@
               "type": "objectId",
               "attr": "heating",
               "title": "Heating active (valve)",
-              "width": "12%",
+              "width": "11%",
               "filter": false,
               "sort": false,
               "default": ""
@@ -154,7 +154,7 @@
               "type": "objectId",
               "attr": "window",
               "title": "Window",
-              "width": "14%",
+              "width": "12%",
               "filter": false,
               "sort": false,
               "default": ""
@@ -181,8 +181,26 @@
                   "value": "text"
                 }
               ]
+            },
+            {
+              "type": "objectId",
+              "attr": "history",
+              "title": "History from",
+              "width": "12%",
+              "filter": false,
+              "sort": false,
+              "default": ""
             }
           ],
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
+        },
+        "roomsHistoryHint": {
+          "type": "staticText",
+          "text": "History from: a tap on a room's temperature shows its course when the history adapter records it. If another device is recorded than the one shown (with Homematic IP the wall thermostat instead of the room group), pick any datapoint of that device here; otherwise leave it empty.",
+          "xs": 12,
           "sm": 12,
           "md": 12,
           "lg": 12,

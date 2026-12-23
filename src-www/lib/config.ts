@@ -19,6 +19,8 @@ export interface RoomRow {
   heating?: string;
   window?: string;
   windowMode?: WindowMode;
+  /** the recorded device behind the values above when those are not recorded themselves: its folder or a datapoint in it */
+  history?: string;
 }
 
 export interface LightRow {
@@ -120,6 +122,8 @@ export interface Room {
   heating?: string;
   window?: string;
   windowMode: WindowMode;
+  /** where the history adapter finds the values */
+  log: { temperature?: string; setpoint?: string; humidity?: string };
   lamps: Lamp[];
   shutters: Shutter[];
 }
@@ -202,6 +206,21 @@ const positive = (n: unknown, fallback: number): number => {
   return Number.isFinite(v) && v > 0 ? v : fallback;
 };
 
+/**
+ * The recorded datapoints of a room. Without `history` they are the ones shown; with it the ones of the same name in that
+ * folder ("group.x.humidity" and "device.y.channels.1" → "device.y.channels.1.humidity").
+ */
+function roomLog(row: RoomRow): Room["log"] {
+  const shown = { temperature: id(row.temperature), setpoint: id(row.setpoint), humidity: id(row.humidity) };
+  const last = (s: string) => s.slice(s.lastIndexOf(".") + 1);
+  const names = Object.values(shown).flatMap((x) => (x ? [last(x)] : []));
+  let folder = id(row.history)?.replace(/\.+$/, "");
+  if (!folder) return shown;
+  if (names.includes(last(folder))) folder = folder.slice(0, folder.lastIndexOf("."));
+  const in_ = (x?: string) => (x ? `${folder}.${last(x)}` : undefined);
+  return { temperature: in_(shown.temperature), setpoint: in_(shown.setpoint), humidity: in_(shown.humidity) };
+}
+
 export function buildConfig(raw: RawConfig | null | undefined): Config {
   const r = raw ?? {};
 
@@ -234,6 +253,7 @@ export function buildConfig(raw: RawConfig | null | undefined): Config {
       heating: id(row.heating),
       window: id(row.window),
       windowMode: row.windowMode === "handle" || row.windowMode === "text" ? row.windowMode : "contact",
+      log: roomLog(row),
       lamps: lamps.filter((l) => l.room === name),
       shutters: [],
     });

@@ -20,7 +20,7 @@ devices, instances and addresses all come from the settings.
 
 | Tile | Source | What you see and can do |
 |---|---|---|
-| **Rooms by floor** | any datapoints | Temperature, setpoint, humidity, heating, window, shutters, the room's lights with one switch. Tap a room for every lamp with dimmer, shutters with slider, setpoint in 0.5 ° steps. Lamps made of several devices switch together |
+| **Rooms by floor** | any datapoints | Temperature, setpoint, humidity, heating, window, shutters, the room's lights with one switch. Tap a room for every lamp with dimmer, shutters with slider, setpoint in 0.5 ° steps, and — where the history adapter records the room — the course of temperature and humidity over a day, a week or a month. Lamps made of several devices switch together |
 | **Energy** | any datapoints | Solar, battery, house, grid as rings in traffic-light colours, today's totals, money saved. Optional history (day/week/month/year) from files, see [docs/energy-history.md](docs/energy-history.md) |
 | **Weather** | openweathermap adapter (+ optional Open-Meteo) | Today, tomorrow, the day after, a rain and temperature timeline per hour, details for the week |
 | **Waste collection** | trashschedule adapter | The next two bins in the colours set up there; tap for a calendar of all collections of the coming weeks (as far ahead as the ical adapter behind it looks) |
@@ -70,7 +70,7 @@ Open the instance settings:
 | Tab | One row per … | Notes |
 |---|---|---|
 | **General** | – | Title, when to ask before switching, light/dark |
-| **Rooms** | room | Name, floor, and any of: temperature, setpoint, humidity, heating (valve or on/off), window. Leave out what the room does not have. Window value: contact (`true` = open), handle (`0` closed, `1` tilted, `2` open) or text (`OPEN`, `TILTED`, `CLOSED`) |
+| **Rooms** | room | Name, floor, and any of: temperature, setpoint, humidity, heating (valve or on/off), window. Leave out what the room does not have. Window value: contact (`true` = open), handle (`0` closed, `1` tilted, `2` open) or text (`OPEN`, `TILTED`, `CLOSED`). *History from* only when another device is recorded than the one shown, for example with Homematic IP the wall thermostat instead of the room group: any datapoint of that device |
 | **Lights** | device | Name, room, on/off datapoint, optionally brightness (with its maximum, for example `255` for WLED) and reachable. Rows with the same name and room become one lamp. A room that is not in the room list shows the lamp under *More lights* |
 | **Shutters** | shutter | Room, name, position datapoint, value range and whether the highest value or 0 means fully closed |
 | **Weather, waste, dishwasher** | – | The openweathermap and trashschedule instance, the Home Connect device |
@@ -255,6 +255,8 @@ energy arrive live over the socket; the other tiles ask every 5 seconds (or 90 s
   temperatures
 - Internet speed: a tap opens the history of download and upload against the usual speed, the ping, the means per time of
   day and the single measurements
+- Rooms: a tap on the temperature in the room window shows its course against the setpoint, the humidity, and the lowest,
+  highest and mean value over a day, a week or a month (history adapter); new column *History from* in the room settings
 - Energy, dehumidifier and fireplace history: when switching quickly between periods, the slower answer to the earlier
   choice no longer replaces the later one, nor does its error; the dehumidifier chart uses the dark colours in the dark theme
 - Escape closes every window (it did so only after a click inside the window)

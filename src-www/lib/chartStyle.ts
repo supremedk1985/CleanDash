@@ -16,15 +16,16 @@ export function withAlpha(hex: string, a: number): string {
   return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
 }
 
+const family = "Roboto, system-ui, sans-serif";
 /** The part every line or bar chart here has in common. */
 export function chartBase() {
   const c = chartStyle.value;
   return {
-    responsive: true, maintainAspectRatio: false, animation: false as const, font: { family: "Roboto, system-ui, sans-serif", size: 13 },
+    responsive: true, maintainAspectRatio: false, animation: false as const, font: { family, size: 13 },
     interaction: { mode: "nearest" as const, axis: "x" as const, intersect: false },
     plugins: {
-      legend: { display: false, position: "bottom" as const, align: "start" as const, labels: { color: c.strong, usePointStyle: true, boxWidth: 9, boxHeight: 9, padding: 16, font: { size: 14 } } },
-      tooltip: { backgroundColor: c.strong, titleColor: c.surface, bodyColor: c.surface, padding: 10, cornerRadius: 8, titleFont: { size: 13 }, bodyFont: { size: 15 }, usePointStyle: true, boxPadding: 5 },
+      legend: { display: false, position: "bottom" as const, align: "start" as const, labels: { color: c.strong, usePointStyle: true, boxWidth: 9, boxHeight: 9, padding: 16, font: { family, size: 14 } } },
+      tooltip: { backgroundColor: c.strong, titleColor: c.surface, bodyColor: c.surface, padding: 10, cornerRadius: 8, titleFont: { family, size: 13 }, bodyFont: { family, size: 15 }, usePointStyle: true, boxPadding: 5 },
     },
   };
 }

@@ -1,6 +1,6 @@
 /**
  * Made-up data for the tiles of the demo house that need more than a value or two (see demo.ts): three invented petrol
- * stations and a 3D printer. No real device, station or place.
+ * stations, a 3D printer and an internet line. No real device, station or place.
  */
 type History = [unknown, number][];
 const MINUTE = 60_000, HOUR = 60 * MINUTE;
@@ -81,6 +81,24 @@ export const DEMO_CAMERA = "data:image/svg+xml," + encodeURIComponent(`<svg xmln
 <path d="M120 60h26v300h-26zM494 60h26v300h-26z" fill="#4a5a66"/><path d="M110 44h420v26H110z" fill="#5b6d7a"/><path d="M130 150h380v14H130z" fill="#8a9aa6"/>
 <path d="M282 132h76v52h-76z" fill="#e8763a"/><path d="M306 184h28l-9 18h-10z" fill="#c9d2d8"/>
 <path d="M170 318h300v12H170z" fill="#c2a15a"/><path d="M262 318l-14-92h144l-14 92z" fill="#3aa17e"/><path d="M248 226h144v-8H248z" fill="#48bd95"/><path d="M320 202v16" stroke="#48bd95" stroke-width="3"/></svg>`);
+
+// --- internet speed: three measurements a day for ten days, one of them bad (someone was downloading) -------------------
+export function demoSpeed(): string {
+  const now = new Date();
+  const list: { wann: string; runter: number; hoch: number; ping: number }[] = [];
+  for (let back = 9; back >= 0; back--) {
+    [[7, 30], [13, 10], [20, 40]].forEach(([h, m], i) => {
+      const at = new Date(now.getFullYear(), now.getMonth(), now.getDate() - back, h, m);
+      if (at > now) return;
+      const k = back * 3 + i, wobble = Math.sin(k * 2.3);
+      list.push({ wann: at.toISOString(), runter: Math.round((k === 7 ? 41 : 104 - i * 6 + wobble * 5) * 10) / 10, hoch: Math.round((39 + wobble * 1.5) * 10) / 10, ping: Math.round((k === 7 ? 48 : 12 + wobble * 1.5) * 10) / 10 });
+    });
+  }
+  const last = list[list.length - 1];
+  return "data:application/json," + encodeURIComponent(JSON.stringify({
+    ok: true, stand: last.wann, runter: last.runter, hoch: last.hoch, ping: last.ping, server: "Demo server", mittel_runter: Math.round(list.reduce((a, x) => a + x.runter, 0) / list.length), verlauf: list,
+  }));
+}
 
 /** Recorded values of these tiles; null = not one of them. */
 export function demoTileHistory(id: string, from: number, to: number): History | null {

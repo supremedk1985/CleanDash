@@ -35,7 +35,7 @@ devices, instances and addresses all come from the settings.
 | **Vehicles** | JSON file | Where your vehicles are, in words: at home, in or near a place, driving or parked and since when ([format](#data-formats)); tap a vehicle for its trips of the last weeks with the route on a map, distances, stops and the tracker |
 | **Call button** | any boolean datapoint | One big button that sets it to `true` (for example a doorbell for the kids' rooms) |
 | **Documents in the inbox** | any number datapoint | The count, for example from a Paperless script |
-| **Internet speed** | JSON file | Download, upload, ping from a measuring script of your own, rated against your own average ([format](#data-formats)) |
+| **Internet speed** | JSON file | Download, upload, ping from a measuring script of your own, rated against your own average ([format](#data-formats)); tap for the history with axes, the ping in its own chart, the means per time of day and every measurement |
 | **Fireplace** | a folder with datapoints | Pixel campfire that burns as strongly as the stove, flue temperature, “add wood” — the tile appears only while the fire burns ([format](#data-formats)) |
 | **Second robot via script** | a folder with three datapoints | For robots the adapter cannot read: a script of your own writes the state, CleanDash reminds you to start the self-cleaning ([format](#data-formats)) |
 | **Fundus** | own server (address) | Search the parts box of [Fundus](https://github.com/supremedk1985/Fundus), a self-hosted app by the author; only if you run it |
@@ -97,7 +97,8 @@ adapter's folder or any web server). Speeds in Mbit/s, ping and jitter in ms, ti
 ```
 
 Only `runter`, `hoch` and `ping` are required. With `mittel_runter` (your average) the tile turns yellow below 70 % and
-red below 40 % of it; `verlauf` draws the small bars; `"ok": false` marks a failed measurement.
+red below 40 % of it; `verlauf` draws the small bars; `"ok": false` marks a failed measurement. The tile draws the last twelve entries of
+`verlauf`, the window behind it all of them: a script that keeps a month of measurements gets a month of history.
 
 **Second robot via script:** a folder (for example `0_userdata.0.mop`) with three datapoints your script keeps up to
 date:
@@ -252,6 +253,8 @@ energy arrive live over the socket; the other tiles ask every 5 seconds (or 90 s
 - 3D printer: the time a print will be done; after it since when it is done and whether nozzle and bed have cooled down;
   paused, fault and “no connection to the printer” in words; a tap opens the large camera picture with times and
   temperatures
+- Internet speed: a tap opens the history of download and upload against the usual speed, the ping, the means per time of
+  day and the single measurements
 - Energy, dehumidifier and fireplace history: when switching quickly between periods, the slower answer to the earlier
   choice no longer replaces the later one, nor does its error; the dehumidifier chart uses the dark colours in the dark theme
 - Escape closes every window (it did so only after a click inside the window)

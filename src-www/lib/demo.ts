@@ -2,7 +2,7 @@
  * A made-up house for development, screenshots and the demo. No real device, no real home.
  */
 import type { RawConfig } from "./config";
-import { DEMO_CAMERA, DEMO_FUEL_TIMES, demoFuel, demoPrinter, demoTileHistory } from "./demoTiles";
+import { DEMO_CAMERA, DEMO_FUEL_TIMES, demoFuel, demoPrinter, demoSpeed, demoTileHistory } from "./demoTiles";
 
 const d = (s: string) => `0_userdata.0.demo.${s}`;
 
@@ -72,6 +72,7 @@ export const DEMO_CONFIG: RawConfig = {
   fuelInstance: "tankerkoenig.0",
   printerInstance: "octoprint.0",
   printerWebcamUrl: DEMO_CAMERA,
+  speedtestUrl: demoSpeed(),
   stovePrefix: d("stove"),
   timerDevices: [{ name: "Kitchen", device: "alexa2.0.Echo-Devices.DEMO" }],
   vehiclesUrl: demoVehicles(false),

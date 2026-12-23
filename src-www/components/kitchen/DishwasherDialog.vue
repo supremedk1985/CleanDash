@@ -102,7 +102,7 @@ const SHOWN = 8;
 
     <div v-if="runs.length" data-test="dw-runs">
       <h3 class="dw-heading">{{ t("dwRuns") }} <small class="dw-muted font-normal">{{ t("dwRunCount", { n: runs.length }) }}</small></h3>
-      <div class="dw-runs">
+      <div class="dw-runs" :style="{ '--half': Math.ceil(Math.min(runs.length, SHOWN) / 2) }">
         <div v-for="r in runs.slice(0, SHOWN)" :key="r.to" class="dw-runrow">
           <span class="dw-runday">{{ dayLabel(new Date(r.from ?? r.to), now) }}</span>
           <span class="tabular-nums">{{ r.from ? clock(new Date(r.from)) + " – " : "" }}{{ clock(new Date(r.to)) }}</span>
@@ -144,7 +144,8 @@ const SHOWN = 8;
 .dw-percent { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .dw-note { color: var(--muted); font-size: 0.9rem; }
 .dw-runs { display: grid; column-gap: 32px; }
-@media (min-width: 900px) { .dw-runs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* two columns, read from top to bottom */
+@media (min-width: 900px) { .dw-runs { grid-template-rows: repeat(var(--half), auto); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } }
 .dw-runrow { display: flex; flex-wrap: wrap; gap: 2px 14px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 1rem; }
 .dw-runday { width: 5.5rem; font-weight: 600; }
 .dw-runname { flex: 1; min-width: 6rem; }

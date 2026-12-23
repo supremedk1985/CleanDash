@@ -54,12 +54,58 @@ export const speedtest = ref<Speedtest>({
  * deshalb gegen den eigenen Mittelwert der letzten Tage -- ein Einbruch auf die
  * Hälfte fällt so auf, ohne dass jemand eine Zahl pflegen muss.
  */
-export function bewertung(s: Speedtest): "gut" | "schwach" | "schlecht" {
-  if (!s.mittelRunter || !s.runter) return "gut";
-  const anteil = s.runter / s.mittelRunter;
+export type Urteil = "gut" | "schwach" | "schlecht";
+export function urteil(runter: number, mittel: number): Urteil {
+  if (!mittel || !runter) return "gut";
+  const anteil = runter / mittel;
   if (anteil < 0.4) return "schlecht";
   if (anteil < 0.7) return "schwach";
   return "gut";
+}
+export function bewertung(s: Speedtest): Urteil { return urteil(s.runter, s.mittelRunter); }
+
+/** The tile draws this many bars, however long the history in the file is. */
+export const TILE_BARS = 12;
+
+// --- the window behind the tile ---------------------------------------------------------------------------------------
+
+/** Measurements with a readable time, oldest first; a failed one (0 down) is left out. */
+export function usable(verlauf: Messung[]): (Messung & { at: number })[] {
+  return verlauf
+    .map((m) => ({ ...m, at: new Date(m.wann).getTime() }))
+    .filter((m) => Number.isFinite(m.at) && m.runter > 0)
+    .sort((a, b) => a.at - b.at);
+}
+
+export interface Summary { down: number; up: number; ping: number; fastest: Messung & { at: number }; slowest: Messung & { at: number } }
+const mean = (x: number[]) => x.reduce((a, b) => a + b, 0) / x.length;
+function median(x: number[]): number {
+  const s = [...x].sort((a, b) => a - b), k = s.length >> 1;
+  return s.length % 2 ? s[k] : (s[k - 1] + s[k]) / 2;
+}
+/** Means of the period and its extremes. The ping is the median: one hiccup of 100 ms says nothing about the line. */
+export function summary(m: ReturnType<typeof usable>): Summary | null {
+  if (!m.length) return null;
+  const byDown = [...m].sort((a, b) => a.runter - b.runter);
+  return { down: mean(m.map((x) => x.runter)), up: mean(m.map((x) => x.hoch)), ping: median(m.map((x) => x.ping)), fastest: byDown[byDown.length - 1], slowest: byDown[0] };
+}
+
+export interface TimeOfDay { time: string; down: number; up: number; count: number }
+/**
+ * The mean per time of day, when the script always measures at the same times: is the evening slower? Needs at least two
+ * such times with three measurements each; a single measurement in between is left out.
+ */
+export function byTimeOfDay(m: ReturnType<typeof usable>): TimeOfDay[] {
+  const groups = new Map<number, typeof m>();
+  for (const x of m) {
+    const h = new Date(x.at).getHours();
+    groups.set(h, [...(groups.get(h) ?? []), x]);
+  }
+  const out = [...groups.entries()].filter(([, g]) => g.length >= 3).sort((a, b) => a[0] - b[0]).map(([h, g]) => ({
+    time: `${String(h).padStart(2, "0")}:${String(Math.round(median(g.map((x) => new Date(x.at).getMinutes())))).padStart(2, "0")}`,
+    down: mean(g.map((x) => x.runter)), up: mean(g.map((x) => x.hoch)), count: g.length,
+  }));
+  return out.length >= 2 && out.length <= 6 ? out : [];
 }
 
 export async function poll(): Promise<void> {

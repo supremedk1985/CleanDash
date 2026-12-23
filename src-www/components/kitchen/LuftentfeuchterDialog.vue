@@ -8,6 +8,8 @@ import { computed, ref, watch } from "vue";
 import Dialog from "../../compat/primevue/Dialog.vue";
 import ChartCanvas from "../ui/ChartCanvas.vue";
 import Schalter from "./Schalter.vue";
+import { latest } from "../../lib/latest";
+import { isDark } from "../../lib/store";
 import {
   ID, abschnitte, dauerText, kwhText, laufzeit, luftentfeuchter, schalten, tageswerte, uhr, verlaufLaden, zustand, type Punkt,
 } from "../../features/luftentfeuchter";
@@ -22,7 +24,12 @@ const l = luftentfeuchter;
 
 const ab = computed(() => bis.value - (zeitraum.value === "tag" ? 24 : 7 * 24) * 3600_000);
 
+// Wer schnell zwischen 24 Stunden und 7 Tagen wechselt, hat zwei Abrufe unterwegs; nur der letzte zählt — auch wenn der
+// ältere später ankommt oder scheitert (lib/latest.ts).
+const abruf = latest();
+
 async function laden() {
+  const gueltig = abruf();
   laedt.value = true; fehler.value = false; bis.value = Date.now();
   try {
     const [roh, mittel] = await Promise.all([
@@ -30,8 +37,8 @@ async function laden() {
       // Leistung: bei 24 h die Rohwerte, bei 7 Tagen Mittel je 30 Minuten (sonst tausende Punkte)
       verlaufLaden([ID.leistung], ab.value, bis.value, zeitraum.value === "woche" ? 30 * 60_000 : undefined),
     ]);
-    v.value = { ...roh, ...mittel };
-  } catch { fehler.value = true; } finally { laedt.value = false; }
+    if (gueltig()) v.value = { ...roh, ...mittel };
+  } catch { if (gueltig()) fehler.value = true; } finally { if (gueltig()) laedt.value = false; }
 }
 watch([visible, zeitraum], ([s]) => { if (s) laden(); });
 
@@ -51,7 +58,7 @@ const diagramm = computed(() => {
     if (!a.an) continue;
     flaeche.push({ x: a.von, y: spitze }, { x: a.bis, y: spitze }, { x: a.bis, y: null });
   }
-  const dunkel = document.documentElement.classList.contains("dark");
+  const dunkel = isDark.value;
   const raster = dunkel ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.06)";
   const schrift = dunkel ? "#9ca3af" : "#6b7280";
   return {

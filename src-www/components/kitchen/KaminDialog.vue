@@ -9,6 +9,7 @@ import Dialog from "../../compat/primevue/Dialog.vue";
 import ChartCanvas from "../ui/ChartCanvas.vue";
 import { lang, t } from "../../lib/i18n";
 import { isDark } from "../../lib/store";
+import { latest } from "../../lib/latest";
 import {
   feuerAbschnitte, feuerFenster, feuerJeTag, feuerMitNachlegen, feuerStatistik, kamin, nachlegenMarken, verlaufIds,
   verlaufLaden, type Feuer, type VPunkt,
@@ -37,7 +38,10 @@ const feuer = ref<Feuer[]>([]);
 const von = ref(0);
 const bis = ref(Date.now());
 
+const abruf = latest(); // nur der letzte Abruf zählt, auch bei einem Fehler (lib/latest.ts)
+
 async function laden() {
+  const gueltig = abruf();
   const ids = verlaufIds();
   if (!ids) { fehler.value = true; return; }
   const b = BEREICHE.find((x) => x.id === bereich.value)!;
@@ -49,7 +53,7 @@ async function laden() {
       verlaufLaden(b.id === "feuer" ? [ids.temperatur, ids.modul, ids.schwelle] : [ids.temperatur, ids.modul], ab, jetzt, b.step),
       verlaufLaden([ids.zustand], ab, jetzt), // Zustand immer roh — daraus die Nachlege-Marken
     ]);
-    if (bereich.value !== b.id) return; // zwischenzeitlich umgeschaltet
+    if (!gueltig()) return; // zwischenzeitlich umgeschaltet
     temps.value = kurven[ids.temperatur] ?? [];
     modul.value = kurven[ids.modul] ?? [];
     schwelle.value = kurven[ids.schwelle] ?? [];
@@ -57,9 +61,9 @@ async function laden() {
     feuer.value = feuerMitNachlegen(feuerAbschnitte(temps.value, jetzt), marken.value);
     von.value = ab; bis.value = jetzt;
   } catch {
-    fehler.value = true;
+    if (gueltig()) fehler.value = true;
   } finally {
-    laedt.value = false;
+    if (gueltig()) laedt.value = false;
   }
 }
 

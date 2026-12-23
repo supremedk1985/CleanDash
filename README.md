@@ -249,6 +249,8 @@ energy arrive live over the socket; the other tiles ask every 5 seconds (or 90 s
   words of their own instead of “off / no status”
 - Fuel prices: today's low with its time on the tile; a tap opens all stations with today's range, opening hours and the
   price of a tank, and — once the history adapter records the prices — their course and the usually cheapest hour
+- Energy, dehumidifier and fireplace history: when switching quickly between periods, the slower answer to the earlier
+  choice no longer replaces the later one, nor does its error; the dehumidifier chart uses the dark colours in the dark theme
 - Escape closes every window (it did so only after a click inside the window)
 
 ### 0.5.3 (2026-12-15)

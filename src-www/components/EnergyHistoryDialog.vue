@@ -15,6 +15,7 @@ import {
 import { energyChartColors, mitDeckkraft } from "../lib/energyChartColors";
 import { config, values } from "../lib/store";
 import { num } from "../lib/values";
+import { latest } from "../lib/latest";
 
 const BASIS = computed(() => config.value?.energy?.historyUrl ?? "");
 const savings = computed(() => num(config.value?.energy?.savings ? values[config.value.energy.savings] : null));
@@ -49,17 +50,23 @@ const laedt = ref(false);
 const fehler = ref(false);
 const zwischenspeicher = new Map<string, EnergieZeitraum | null>();
 
+// Nur der letzte Abruf zählt: beim schnellen Blättern oder Wechseln darf weder die Antwort noch der Fehler eines
+// älteren die Anzeige des neuen überschreiben (lib/latest.ts). Was ankommt, wird trotzdem gemerkt.
+const abruf = latest();
+
 async function laden() {
+  const gueltig = abruf();
   const a = art.value, k = schluessel.value, merk = `${a}/${k}`;
-  if (zwischenspeicher.has(merk)) { zeitraum.value = zwischenspeicher.get(merk)!; return; }
-  laedt.value = true; fehler.value = false;
+  fehler.value = false;
+  if (zwischenspeicher.has(merk)) { zeitraum.value = zwischenspeicher.get(merk)!; laedt.value = false; return; }
+  laedt.value = true;
   try {
     const z = await zeitraumLaden(BASIS.value, a, k);
     zwischenspeicher.set(merk, z);
-    if (art.value === a && schluessel.value === k) zeitraum.value = z;
+    if (gueltig()) zeitraum.value = z;
   } catch {
-    fehler.value = true; zeitraum.value = null;
-  } finally { laedt.value = false; }
+    if (gueltig()) { fehler.value = true; zeitraum.value = null; }
+  } finally { if (gueltig()) laedt.value = false; }
 }
 
 /** Beim Öffnen und beim Wechsel der Art: der aktuelle Zeitraum — fehlt er (noch nicht geschrieben), der neueste vorhandene */

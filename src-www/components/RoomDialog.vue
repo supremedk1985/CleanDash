@@ -13,10 +13,14 @@ import { clampSetpoint, num, roomLight, shutterClosed, truthy } from "../lib/val
 import type { Lamp, Room, Shutter } from "../lib/config";
 import { number1, t } from "../lib/i18n";
 import { hasHistory } from "../features/roomHistory";
+import { beiRuhe } from "../lib/idle";
+import { focusWhenOpen } from "../lib/dialogFocus";
 const RoomHistory = defineAsyncComponent(() => import("./RoomHistory.vue"));
 
 const props = defineProps<{ room: Room | null }>();
 const emit = defineEmits<{ (e: "close"): void }>();
+beiRuhe(() => emit("close"));
+const box = focusWhenOpen(() => !!props.room);
 
 const temp = computed(() => (props.room?.temperature ? num(values[props.room.temperature]) : null));
 const hum = computed(() => (props.room?.humidity ? num(values[props.room.humidity]) : null));
@@ -85,7 +89,7 @@ function roomOff() {
 
 <template>
   <div v-if="room" class="overlay" @click.self="emit('close')" @keydown.esc="emit('close')">
-    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="room-title" data-test="room-dialog">
+    <div ref="box" class="dialog" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="room-title" data-test="room-dialog">
       <header class="dialog-head">
         <h2 id="room-title" class="dialog-title">{{ room.name }}</h2>
         <button type="button" class="icon-btn" :aria-label="t('close')" @click="emit('close')"><Icon :path="mdiClose" /></button>

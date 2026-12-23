@@ -9,12 +9,14 @@ import Dialog from "../../compat/primevue/Dialog.vue";
 import ChartCanvas from "../ui/ChartCanvas.vue";
 import Schalter from "./Schalter.vue";
 import { latest } from "../../lib/latest";
+import { beiRuhe } from "../../lib/idle";
 import { isDark } from "../../lib/store";
 import {
   ID, abschnitte, dauerText, kwhText, laufzeit, luftentfeuchter, schalten, tageswerte, uhr, verlaufLaden, zustand, type Punkt,
 } from "../../features/luftentfeuchter";
 
 const visible = defineModel<boolean>("visible", { default: false });
+beiRuhe(() => { visible.value = false; });
 const zeitraum = ref<"tag" | "woche">("tag");
 const laedt = ref(false);
 const fehler = ref(false);

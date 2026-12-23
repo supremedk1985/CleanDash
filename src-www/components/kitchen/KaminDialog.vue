@@ -10,12 +10,14 @@ import ChartCanvas from "../ui/ChartCanvas.vue";
 import { lang, t } from "../../lib/i18n";
 import { isDark } from "../../lib/store";
 import { latest } from "../../lib/latest";
+import { beiRuhe } from "../../lib/idle";
 import {
   feuerAbschnitte, feuerFenster, feuerJeTag, feuerMitNachlegen, feuerStatistik, kamin, nachlegenMarken, verlaufIds,
   verlaufLaden, type Feuer, type VPunkt,
 } from "../../features/kamin";
 
 const visible = defineModel<boolean>("visible", { default: false });
+beiRuhe(() => { visible.value = false; });
 
 type BereichId = "feuer" | "tag" | "woche" | "monat";
 const BEREICHE: { id: BereichId; label: () => string; stunden: number; step?: number }[] = [

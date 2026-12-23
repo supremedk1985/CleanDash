@@ -259,7 +259,8 @@ energy arrive live over the socket; the other tiles ask every 5 seconds (or 90 s
   highest and mean value over a day, a week or a month (history adapter); new column *History from* in the room settings
 - Energy, dehumidifier and fireplace history: when switching quickly between periods, the slower answer to the earlier
   choice no longer replaces the later one, nor does its error; the dehumidifier chart uses the dark colours in the dark theme
-- Escape closes every window (it did so only after a click inside the window)
+- Escape closes every window (it did so only after a click inside the window); the windows of rooms, fireplace and
+  dehumidifier close by themselves after three idle minutes like all others
 
 ### 0.5.3 (2026-12-15)
 - Vehicles: tap a vehicle for its trips of the last weeks — route on a map (OpenStreetMap, or `off`, or a tile server of

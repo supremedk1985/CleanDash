@@ -211,13 +211,13 @@ async function fetchEntry(kind: "e10" | "diesel"): Promise<FuelEntry> {
 }
 
 const MAX_STATIONS = 20;
-let indexes: number[] | null = null;
+let indexes: number[] = [];
 
-/** Reads every station that is set up in the adapter; which ones there are is looked up once and with every opened window. */
+/** Reads every station that is set up in the adapter; which ones there are is looked up until some are found, and with every opened window. */
 export async function loadStations(again = false): Promise<void> {
   const p = inst();
   if (!p) return;
-  if (!indexes || again) {
+  if (!indexes.length || again) {
     const all = Array.from({ length: MAX_STATIONS }, (_, i) => i);
     const names = await fetchBulk(all.map((i) => `${p}.stations.${i}.name`));
     indexes = all.filter((i) => typeof names[`${p}.stations.${i}.name`] === "string");

@@ -238,7 +238,10 @@ export async function loadRuns(days = 30): Promise<Run[]> {
   if (!b) return [];
   const to = Date.now();
   const v = await history([`${b}.${ID.state}`, `${b}.${ID.active}`], to - days * 24 * HOUR, to);
-  return runsFromHistory(v[`${b}.${ID.state}`] ?? [], v[`${b}.${ID.active}`] ?? []);
+  const programs = v[`${b}.${ID.active}`] ?? [];
+  // recorded only when it changes: nothing in the whole time means that it was always the current one
+  const current = readings.value?.active?.val;
+  return runsFromHistory(v[`${b}.${ID.state}`] ?? [], programs.length || typeof current !== "string" ? programs : [[current, 0]]);
 }
 
 export async function poll(): Promise<void> {

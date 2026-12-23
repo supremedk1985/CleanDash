@@ -1,18 +1,15 @@
 <script setup lang="ts">
 /** A dialog over the page. Closes on the backdrop, on Escape, with the X, and after a few idle minutes. */
-import { nextTick, ref, watch } from "vue";
 import { mdiClose } from "@mdi/js";
 import Icon from "../Icon.vue";
 import { beiRuhe } from "../../lib/idle";
+import { focusWhenOpen } from "../../lib/dialogFocus";
 import { t } from "../../lib/i18n";
 
 const visible = defineModel<boolean>("visible", { default: false });
 defineProps<{ title?: string; width?: string }>();
 beiRuhe(() => (visible.value = false));
-
-// Escape is heard by the dialog only while the focus is inside it, so the focus moves there when it opens
-const box = ref<HTMLElement | null>(null);
-watch(visible, async (open) => { if (open) { await nextTick(); box.value?.focus({ preventScroll: true }); } }, { immediate: true });
+const box = focusWhenOpen(() => visible.value);
 </script>
 
 <template>

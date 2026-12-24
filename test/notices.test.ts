@@ -125,3 +125,66 @@ describe("done marks shared by all dashboards (cleandash.0.notices.done)", () =>
     sharedDoneId.value = null;
   });
 });
+
+import { readings, type Readings } from "../src-www/features/dishwasher";
+
+describe("the dishwasher asks for a hand", () => {
+  const st = (val: unknown, lc: number) => ({ val, ts: lc, lc });
+  const at = (h: number, m = 0) => new Date(2026, 11, 23, h, m).getTime();
+  const S = "BSH.Common.EnumType.OperationState.", D = "BSH.Common.EnumType.DoorState.", E = "BSH.Common.EnumType.EventPresentState.";
+  /** ran in the evening, switched itself off, door shut since before the start */
+  const over: Readings = {
+    state: st(`${S}Ready`, at(23, 40)), active: st("Dishcare.Dishwasher.Program.Eco50", at(19)), finished: st(`${E}Off`, at(23, 40)),
+    door: st(`${D}Closed`, at(18, 59)), connected: st(true, at(23, 40)),
+  };
+  const mine = () => notices.value.filter((n) => n.key.startsWith("dishes:"));
+  const keys = () => mine().map((n) => n.key);
+
+  it("until the door opens: the machine itself has long been saying “ready”", async () => {
+    config.value = buildConfig({ dishwasherDevice: "homeconnect.0.X" });
+    readings.value = null;
+    expect(keys()).toEqual([]);
+    readings.value = over;
+    expect(keys()).toEqual(["dishes:clean"]);
+    expect(mine()[0].done).toBe(true);
+    readings.value = { ...over, door: st(`${D}Open`, at(7, 10) + 86_400_000) };
+    expect(keys()).toEqual([]);
+  });
+
+  it("and stays quiet once marked done, also after a reload, but not after the next run", async () => {
+    readings.value = over;
+    dismiss(mine()[0]);
+    await nextTick();
+    expect(keys()).toEqual([]);
+    readings.value = null; // a reload: nothing is known yet, the mark must survive that
+    await nextTick();
+    readings.value = over;
+    await nextTick();
+    expect(keys()).toEqual([]);
+    readings.value = { ...over, door: st(`${D}Open`, at(7, 10) + 86_400_000) };
+    await nextTick();
+    readings.value = over;
+    await nextTick();
+    expect(keys()).toEqual(["dishes:clean"]);
+  });
+
+  it("for salt and rinse aid: “nearly empty” marked done does not silence “empty”", async () => {
+    const base: Readings = { ...over, door: st(`${D}Open`, at(23, 50)) };
+    readings.value = { ...base, saltLow: st(`${E}Present`, at(12)), rinseEmpty: st(`${E}Present`, at(12)), rinseLow: st(`${E}Off`, at(12)) };
+    expect(keys()).toEqual(["dishes:salt:low", "dishes:rinse:empty"]);
+    dismiss(mine()[0]);
+    await nextTick();
+    expect(keys()).toEqual(["dishes:rinse:empty"]);
+    readings.value = { ...base, saltEmpty: st(`${E}Present`, at(13)), saltLow: st(`${E}Present`, at(12)) };
+    await nextTick();
+    expect(keys()).toEqual(["dishes:salt:empty"]);
+    readings.value = { ...base, saltEmpty: st(`${E}Off`, at(14)), saltLow: st(`${E}Off`, at(14)) };
+    expect(keys()).toEqual([]);
+  });
+
+  it("says nothing of its own while the cloud has lost the machine", () => {
+    readings.value = { ...over, connected: st(false, at(23, 50)) };
+    expect(keys()).toEqual([]);
+    readings.value = null;
+  });
+});

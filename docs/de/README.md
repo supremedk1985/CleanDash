@@ -3,7 +3,7 @@
 **Aufgeräumtes, fertiges Dashboard für Wandtablets.** Datenpunkte im ioBroker-Admin auswählen, Seite auf dem Tablet
 öffnen, fertig. Hell und dunkel, mit Rückfrage vor dem Schalten.
 
-**Stand 0.6.0.** Installation vorerst über GitHub (Admin → Adapter → GitHub-Symbol → *Benutzerdefiniert* →
+**Stand 0.6.1.** Installation vorerst über GitHub (Admin → Adapter → GitHub-Symbol → *Benutzerdefiniert* →
 `https://github.com/supremedk1985/CleanDash`), Voraussetzung ist der **web**-Adapter. Danach
 `http://<ioBroker>:<Port des web-Adapters>/cleandash/index.html` öffnen.
 
@@ -33,7 +33,8 @@ von Temperatur und Feuchte. Drei Dinge brauchen den **History-Adapter**, der die
 | Preisverlauf und günstigste Uhrzeit | `stations.<n>.e10.feed` und `stations.<n>.diesel.feed` (auf Wunsch auch `e5`) |
 
 **Meldungen** liegen links über der Seite, die Kacheln verschieben sich nicht: Tonne rausstellen, Fenster offen bei
-laufender Heizung, Spülmaschine fertig oder mit Fehler, Mäher festgefahren, Station des Saugers braucht Wasser oder
+laufender Heizung, sauberes Geschirr in der Spülmaschine (bis die Tür aufgeht), Salz oder Klarspüler nachfüllen,
+Spülmaschine mit Fehler, Mäher festgefahren, Station des Saugers braucht Wasser oder
 einen leeren Beutel. Jede lässt sich für 5 Minuten wegdrücken („Snooze 5 Min.“), Aufgaben auch als „Erledigt“
 abhaken. Beim nächsten Anlass meldet sie sich wieder.
 

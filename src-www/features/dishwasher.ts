@@ -210,7 +210,8 @@ export function runsFromHistory(states: [unknown, number][], programs: [unknown,
 /** The dishwasher from the settings (dishwasherDevice), e.g. homeconnect.0.<haId> */
 const base = () => rawConfig.value.dishwasherDevice ?? "";
 
-const readings = ref<Readings | null>(null);
+/** null until the first poll; exported for the tests */
+export const readings = ref<Readings | null>(null);
 /** Moves on every half minute, so that the time left runs down between two readings. */
 const now = ref(Date.now());
 if (typeof window !== "undefined") window.setInterval(() => (now.value = Date.now()), 30_000);

@@ -5,7 +5,7 @@
 **A clean, ready-made dashboard for wall tablets.** Pick your datapoints in the ioBroker admin, open the page on a
 tablet, done. No widgets to draw, no CSS to write: CleanDash looks tidy out of the box, in light and dark.
 
-> **Status: early version (0.6.0).** [German quick guide](docs/de/README.md). All tiles below work; not yet in the ioBroker repository. Feedback welcome.
+> **Status: early version (0.6.1).** [German quick guide](docs/de/README.md). All tiles below work; not yet in the ioBroker repository. Feedback welcome.
 
 ![CleanDash on a tablet (demo house, made-up values, German interface)](docs/screenshot-dark.png)
 
@@ -43,7 +43,8 @@ devices, instances and addresses all come from the settings.
 
 **Notices** that need attention lie over the page on the left; the tiles do not move. Each can be snoozed for five
 minutes, and those that are a task can be marked done (it comes back next time the cause appears):
-bin day today or tomorrow, a window open while the heating runs, the dishwasher finished, paused or with an error,
+bin day today or tomorrow, a window open while the heating runs, clean dishes waiting in the dishwasher, salt or rinse aid running out, the
+dishwasher paused or with an error,
 the mower stuck or lifted, the vacuum station needing water, emptying or a filter.
 
 **Arrange the tiles per device:** in the tile *Info & diagnostics*, *Start move mode*. Drag a tile by its handle to
@@ -241,6 +242,11 @@ energy arrive live over the socket; the other tiles ask every 5 seconds (or 90 s
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+
+### 0.6.1 (2026-12-24)
+- Dishwasher notices: “dishes are clean” over the page from the end of a run until the door is opened, and “refill salt”
+  or “refill rinse aid” when the machine reports it. The old notice hung on the state “finished”, which lasts only a
+  minute before the machine switches itself off, so hardly anybody ever saw it
 
 ### 0.6.0 (2026-12-24)
 - Waste collection: a tap opens a calendar with every collection of the coming weeks and, per bin, the next two dates; a

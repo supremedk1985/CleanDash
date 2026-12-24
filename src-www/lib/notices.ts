@@ -11,7 +11,9 @@ import { dishwasherIds, trashIds } from "./config";
 import { machine, pickup } from "./tiles";
 import { maeherMeldungen, navimow } from "../features/navimow";
 import { f25, f25Meldungen, f25Starten, roborock, stationsMeldungen } from "../features/roborock";
+import { dishwasher, dishwasherNow } from "../features/dishwasher";
 import { t } from "./i18n";
+import { moment } from "./when";
 import { dryRooms } from "../features/humidity";
 
 export interface Notice {
@@ -94,10 +96,31 @@ const dishwasherNotices = computed<Notice[]>(() => {
   const m = machine(values, dishwasherIds(dw));
   const base = { key: "dishwasher", eyebrow: t("dishwasher"), icon: "mdi mdi-dishwasher" };
   if (!m.connected) return [{ ...base, key: "dishwasher:offline", level: "info", title: t("dwNoCloud"), color: "#94a3b8", icon: "mdi mdi-cloud-off-outline" }];
-  if (m.state === "finished") return [{ ...base, key: "dishwasher:finished", level: "info", title: t("dwFinished"), detail: t("dwEmpty"), color: "#22c55e", done: true }];
+  // the state "finished" lasts a minute, then the machine switches itself off: what stays is said by dishesNotices
+  if (m.state === "finished" && !dishwasher.value?.clean) return [{ ...base, key: "dishwasher:finished", level: "info", title: t("dwFinished"), detail: t("dwEmpty"), color: "#22c55e", done: true }];
   if (m.state === "paused") return [{ ...base, key: "dishwasher:paused", level: "alert", title: t("dwPaused"), color: "#f08a4b" }];
   if (m.state === "error") return [{ ...base, key: "dishwasher:error", level: "alert", title: t("dwError"), color: "#ef4444" }];
   return [];
+});
+
+/**
+ * What the kitchen has to do for the dishwasher: unload it, refill salt or rinse aid. "Clean" is worked out in
+ * features/dishwasher (the run is over, the door has not been opened since) and goes away by itself with the door.
+ * A source of its own, because it only knows its state after the first poll: under the prefix "dishwasher:" a reload
+ * would forget what was already marked done.
+ */
+const dishesNotices = computed<Notice[]>(() => {
+  const d = dishwasher.value;
+  if (!d?.connected) return [];
+  const base = { eyebrow: t("dishwasher"), done: true };
+  const clean: Notice[] = d.clean && d.last
+    ? [{ ...base, key: "dishes:clean", level: "info", title: t("dwClean"), detail: t("dwCleanSince", { time: moment(new Date(d.last.to), new Date(dishwasherNow.value)) }), color: "#22c55e", icon: "mdi mdi-silverware-clean" }]
+    : [];
+  return [...clean, ...d.supplies.filter((s) => s.level !== "ok").map((s): Notice => ({
+    // the level is part of the key: "nearly empty" marked done says nothing about "empty"
+    ...base, key: `dishes:${s.kind}:${s.level}`, level: "alert", title: t(s.kind === "salt" ? "dwRefillSalt" : "dwRefillRinse"),
+    detail: t(s.level === "empty" ? "dwSupplyOut" : "dwSupplyLow"), color: "#f08a4b", icon: s.kind === "salt" ? "mdi mdi-shaker-outline" : "mdi mdi-bottle-tonic-outline",
+  }))];
 });
 
 /** Tiles add their own sources here (mower stuck, …). Order = order on screen. */
@@ -132,6 +155,7 @@ export const noticeSources: { prefix: string; ready: () => boolean; list: Comput
   { prefix: "window-heating:", ready: () => true, list: heatingWithOpenWindow },
   { prefix: "humidity:", ready: () => (config.value?.rooms ?? []).every((r) => !r.humidity || values[r.humidity] !== undefined), list: dryAir },
   { prefix: "dishwasher:", ready: () => !!config.value?.dishwasher && values[dishwasherIds(config.value.dishwasher).state] !== undefined, list: dishwasherNotices },
+  { prefix: "dishes:", ready: () => !!dishwasher.value?.connected, list: dishesNotices },
   { prefix: "mower:", ready: () => !!navimow.value.zustand, list: mowerNotices },
   { prefix: "vacuum:", ready: () => !!roborock.value, list: vacuumNotices },
 ];

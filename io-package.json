@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "cleandash",
-    "version": "0.6.0",
+    "version": "0.6.1",
     "news": {
+      "0.6.1": {
+        "en": "Dishwasher: a notice says when the dishes are clean and stays until the door is opened (the state “finished” lasts only a minute), and when salt or rinse aid runs out.",
+        "de": "Spülmaschine: Eine Meldung sagt, wenn das Geschirr sauber ist, und bleibt, bis die Tür geöffnet wird (der Zustand „fertig“ dauert nur eine Minute). Ebenso, wenn Salz oder Klarspüler zur Neige geht.",
+        "ru": "Посудомоечная машина: уведомление сообщает, что посуда чистая, и остаётся, пока не откроют дверцу (состояние «готово» длится лишь минуту), а также когда заканчивается соль или ополаскиватель.",
+        "pt": "Máquina de lavar loiça: um aviso diz quando a loiça está limpa e fica até a porta ser aberta (o estado «terminado» dura apenas um minuto), e também quando o sal ou o abrilhantador está a acabar.",
+        "nl": "Vaatwasser: een melding zegt wanneer de vaat schoon is en blijft tot de deur opengaat (de status ‘klaar’ duurt maar een minuut), en ook wanneer zout of glansspoelmiddel opraakt.",
+        "fr": "Lave-vaisselle : une notification indique que la vaisselle est propre et reste jusqu'à l'ouverture de la porte (l'état « terminé » ne dure qu'une minute), et aussi quand le sel ou le liquide de rinçage s'épuise.",
+        "it": "Lavastoviglie: un avviso dice quando le stoviglie sono pulite e resta finché non si apre lo sportello (lo stato «finito» dura solo un minuto), e anche quando il sale o il brillantante sta per finire.",
+        "es": "Lavavajillas: un aviso indica cuándo la vajilla está limpia y permanece hasta que se abre la puerta (el estado «terminado» dura solo un minuto), y también cuando se agota la sal o el abrillantador.",
+        "pl": "Zmywarka: powiadomienie mówi, że naczynia są czyste, i pozostaje do otwarcia drzwi (stan „zakończono” trwa tylko minutę), a także gdy kończy się sól lub nabłyszczacz.",
+        "uk": "Посудомийна машина: сповіщення повідомляє, що посуд чистий, і залишається, доки не відчинять дверцята (стан «готово» триває лише хвилину), а також коли закінчується сіль або ополіскувач.",
+        "zh-cn": "洗碗机：餐具洗净后会显示通知，直到打开机门才消失（“完成”状态只持续一分钟）；盐或漂洗剂快用完时也会提示。"
+      },
       "0.6.0": {
         "en": "Tap a tile for more: calendar of all waste collections, dishwasher with last run, salt, rinse aid and programs compared, all fuel stations with today's range, 3D printer with large camera picture and temperatures, internet speed history, and the course of temperature and humidity in the room window. The dishwasher tile says when the dishes are clean and not unloaded yet.",
         "de": "Antippen zeigt mehr: Kalender aller Abfuhrtermine, Spülmaschine mit letztem Lauf, Salz, Klarspüler und Programmen im Vergleich, alle Tankstellen mit Tagestief und Tageshoch, 3D-Drucker mit großem Kamerabild und Temperaturen, Verlauf der Internetgeschwindigkeit und im Raumfenster der Verlauf von Temperatur und Feuchte. Die Spülmaschine sagt, wenn das Geschirr sauber und noch nicht ausgeräumt ist.",
